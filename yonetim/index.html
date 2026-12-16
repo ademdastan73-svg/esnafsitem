@@ -4,34 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yönetim | Esnaf Sitem</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 24%27%3E%3Cpath d=%27M31 3.5H15.5C11 3.5 9 5.6 9 8.2S11 12 15 12h5.5c4 0 6 1.6 6 4.1S24.3 20.5 19.5 20.5H3%27 fill=%27none%27 stroke=%27%23FF8000%27 stroke-width=%274.6%27 transform=%27skewX(-14) translate(5 0)%27/%3E%3C/svg%3E">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,300..800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tema.css">
 <link rel="stylesheet" href="../panel.css">
 <style>
 .ozet{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .ozet .kart{margin:0;padding:18px}
-.ozet span{font-size:13px;color:var(--soluk);font-weight:600}
-.ozet b{display:block;font-family:"Bricolage Grotesque";font-size:28px;margin-top:2px}
+.ozet span{font-family:Saira;font-stretch:115%;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soluk);font-weight:600}
+.ozet b{display:block;font-family:Saira;font-stretch:125%;font-size:28px;font-weight:800;margin-top:4px;color:var(--papaya)}
 .ozet .uyari b{color:var(--kirmizi)}
 .arac{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 4px}
 .arac input{max-width:280px}
-.filtre{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--cizgi);background:var(--beyaz);padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--soluk)}
-.filtre[aria-pressed=true]{border-color:var(--murekkep);color:var(--murekkep);background:#fff}
-.tablo-kap{overflow-x:auto;background:var(--beyaz);border:1px solid var(--cizgi);border-radius:18px;margin-top:14px}
+.filtre{font:700 11.5px Saira;font-stretch:115%;letter-spacing:.14em;text-transform:uppercase;border:0;box-shadow:inset 0 0 0 1px var(--cizgi);background:#0d0c0c;padding:10px 15px;border-radius:12px 2px 12px 2px;cursor:pointer;color:var(--soluk)}
+.filtre[aria-pressed=true]{background:var(--papaya);color:#140A00;box-shadow:none}
+.tablo-kap{overflow-x:auto;background-color:var(--deri);box-shadow:inset 0 0 0 1px var(--cizgi);border-radius:var(--aero-k);margin-top:14px}
 .tablo tbody tr{cursor:pointer}
-.tablo tbody tr:hover{background:#F6F2EA}
-.rozet{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--kagit2);white-space:nowrap}
-.r-yeni{background:#FCEFD6;color:#8A5A10}.r-aktif{background:#DDEDE3;color:var(--yesil2)}.r-eski{background:#E7E4DD;color:#555}.r-iptal{background:#F5DEDA;color:var(--kirmizi)}
-.r-yayinda{background:#DDEDE3;color:var(--yesil2)}.r-yapilmadi{background:#F5DEDA;color:var(--kirmizi)}
-.r-odendi{background:#DDEDE3;color:var(--yesil2)}.r-bekliyor{background:#FCEFD6;color:#8A5A10}.r-gecikti{background:#F5DEDA;color:var(--kirmizi)}
+.tablo tbody tr:hover{background:rgba(255,128,0,.06)}
+.rozet{display:inline-block;font:700 10.5px Saira;font-stretch:115%;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:9px 2px 9px 2px;background:#2a2627;color:var(--krom);white-space:nowrap}
+.r-yeni{background:rgba(255,128,0,.16);color:var(--papaya2)}.r-aktif{background:rgba(76,212,138,.14);color:var(--yesil)}.r-eski{background:#2a2627;color:var(--soluk)}.r-iptal{background:rgba(255,90,78,.14);color:var(--kirmizi)}
+.r-yayinda{background:rgba(76,212,138,.14);color:var(--yesil)}.r-yapilmadi{background:rgba(255,90,78,.14);color:var(--kirmizi)}
+.r-odendi{background:rgba(76,212,138,.14);color:var(--yesil)}.r-bekliyor{background:rgba(255,128,0,.16);color:var(--papaya2)}.r-gecikti{background:rgba(255,90,78,.14);color:var(--kirmizi)}
 .alt{font-size:13px;color:var(--soluk)}
-dialog{border:0;border-radius:22px;padding:0;width:min(720px,94vw);max-height:92vh;background:var(--kagit);color:var(--murekkep);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(23,32,27,.5)}
+dialog{border:0;border-radius:var(--aero);padding:0;width:min(720px,94vw);max-height:92vh;background:#121112;color:var(--metin);box-shadow:inset 0 0 0 1px var(--cizgi),0 40px 100px rgba(0,0,0,.8)}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 .dl-ic{padding:26px;overflow:auto;max-height:92vh}
 .dl-bas{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.kapat{background:none;border:0;font-size:28px;cursor:pointer;line-height:1;color:var(--soluk)}
+.kapat{background:none;border:0;font-size:30px;cursor:pointer;line-height:1;color:var(--papaya)}
 .izgara{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form label.tam{grid-column:1/-1}
 @media (max-width:900px){.ozet{grid-template-columns:repeat(2,1fr)}}
@@ -40,7 +42,7 @@ dialog::backdrop{background:rgba(23,32,27,.5)}
 </head>
 <body>
 <header class="ust"><div class="kap">
-  <a class="logo" href="../">Esnaf<b>Sitem</b> · Yönetim</a>
+  <a class="logo" href="../"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M31 3.5H15.5C11 3.5 9 5.6 9 8.2S11 12 15 12h5.5c4 0 6 1.6 6 4.1S24.3 20.5 19.5 20.5H3" fill="none" stroke="#FF8000" stroke-width="4.6" transform="skewX(-14) translate(5 0)"/><path d="M33 3.5h-3" stroke="#FFB060" stroke-width="4.6" transform="skewX(-14) translate(5 0)"/></svg>Esnaf <b>Sitem</b> · Yönetim</a>
   <button class="btn btn-hat kucuk" id="cikis" hidden>Çıkış</button>
 </div></header>
 
@@ -64,7 +66,7 @@ dialog::backdrop{background:rgba(23,32,27,.5)}
     <div class="ozet">
       <div class="kart"><span>Toplam müşteri</span><b id="oToplam">0</b></div>
       <div class="kart"><span>Aktif (ödeyen)</span><b id="oAktif">0</b></div>
-      <div class="kart"><span>Aylık düzenli gelir</span><b id="oGelir">0 TL</b></div>
+      <div class="kart"><span>Aylık düzenli gelir</span><b id="oGelir">$0</b></div>
       <div class="kart"><span>Site bekleyen</span><b id="oSite">0</b></div>
       <div class="kart uyari"><span>Bu ay ödemesi gecikmiş</span><b id="oGecik">0</b></div>
     </div>
@@ -103,8 +105,8 @@ dialog::backdrop{background:rgba(23,32,27,.5)}
       <label>Site durumu<select name="site_durumu"><option value="yapilmadi">Yapılmadı</option><option value="hazirlaniyor">Hazırlanıyor</option><option value="onay_bekliyor">Müşteri onayı bekliyor</option><option value="yayinda">Yayında</option></select></label>
       <label>Satış tarihi<input type="date" name="satis_tarihi"></label>
       <label>Aylık ödeme günü<input type="number" name="odeme_gunu" min="1" max="31" placeholder="1-31"></label>
-      <label>Kurulum ücreti (TL)<input type="number" name="kurulum_ucreti" min="0" step="100"></label>
-      <label>Aylık ücret (TL)<input type="number" name="aylik_ucret" min="0" step="50"></label>
+      <label>Kurulum ücreti ($)<input type="number" name="kurulum_ucreti" min="0" step="100"></label>
+      <label>Aylık ücret ($)<input type="number" name="aylik_ucret" min="0" step="50"></label>
       <label class="tam">Site adresi<input type="url" name="site_url" placeholder="https://"></label>
       <label class="tam">Notlar<textarea name="notlar" rows="3"></textarea></label>
     </div>
@@ -117,7 +119,7 @@ dialog::backdrop{background:rgba(23,32,27,.5)}
     <form id="odForm" class="form">
       <div class="izgara">
         <label>Tarih<input type="date" name="tarih" required></label>
-        <label>Tutar (TL)<input type="number" name="tutar" min="1" required></label>
+        <label>Tutar ($)<input type="number" name="tutar" min="1" required></label>
         <label>Dönem<input name="donem" placeholder="2027-01 ya da kurulum" required></label>
         <label>Yöntem<select name="yontem"><option value="havale">Havale</option><option value="shopier">Shopier</option><option value="nakit">Nakit</option></select></label>
       </div>

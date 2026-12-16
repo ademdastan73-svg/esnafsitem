@@ -2,13 +2,13 @@
 export const SB_URL = "https://rswmioobyzhbxsalscmd.supabase.co";
 export const SB_KEY = "sb_publishable_Ulr04WRD8_dZkNsc0nClyg_0VoaLbKw";
 export const PAKET = {
-  site:   { ad: "Web sitesi",            kur: 20000, ay: 1000 },
-  ai:     { ad: "ChatGPT görünürlüğü",   kur: 5000,  ay: 500 },
+  site:   { ad: "Web sitesi",            kur: 390, ay: 20 },
+  ai:     { ad: "ChatGPT görünürlüğü",   kur: 99,  ay: 10 },
   reklam: { ad: "Instagram ve Facebook reklamı", oran: 0.3 },
 };
 export const SITE_DURUM = { yapilmadi: "Henüz başlanmadı", hazirlaniyor: "Hazırlanıyor", onay_bekliyor: "Onayınızı bekliyor", yayinda: "Yayında" };
 export const TIP = { yeni: "Yeni", aktif: "Aktif", eski: "Eski", iptal: "İptal" };
-export const tl = n => (n == null ? "—" : Number(n).toLocaleString("tr-TR") + " TL");
+export const tl = n => (n == null ? "—" : "$" + Number(n).toLocaleString("en-US"));
 export const tarih = d => (d ? new Date(d).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : "—");
 export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 

@@ -4,263 +4,363 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Esnaf Sitem | İşletmenize web sitesi, ChatGPT görünürlüğü ve reklam</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 24%27%3E%3Cpath d=%27M31 3.5H15.5C11 3.5 9 5.6 9 8.2S11 12 15 12h5.5c4 0 6 1.6 6 4.1S24.3 20.5 19.5 20.5H3%27 fill=%27none%27 stroke=%27%23FF8000%27 stroke-width=%274.6%27 transform=%27skewX(-14) translate(5 0)%27/%3E%3C/svg%3E">
 <meta name="description" content="Oteller, restoranlar, klinikler ve esnaf için web sitesi, ChatGPT görünürlüğü ve Instagram/Facebook reklamı. Önce ücretsiz örnek sitenizi görün, beğenirseniz devam edin.">
+<meta name="theme-color" content="#0B0B0C">
 <meta property="og:title" content="Esnaf Sitem | Önce ücretsiz örnek, sonra karar">
 <meta property="og:description" content="İşletmenize özel web sitesi, ChatGPT görünürlüğü ve reklam. Beğenmezseniz hiçbir yükümlülüğünüz yok.">
-<meta property="og:image" content="https://esnafsitem.xyz/vitrin/cunda-yeni.jpg">
+<meta property="og:image" content="https://esnafsitem.xyz/vitrin/comelly-yeni.jpg">
 <link rel="canonical" href="https://esnafsitem.xyz/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,300..800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tema.css">
 <style>
-:root{
-  --kagit:#F5F1E8; --kagit2:#ECE5D6; --murekkep:#17201B; --soluk:#5B635D;
-  --yesil:#1D5B42; --yesil2:#14432F; --safran:#E9A23B; --cizgi:#D9D0BD; --beyaz:#FFFDF8;
-  --r:18px; --golge:0 1px 2px rgba(23,32,27,.06),0 12px 32px -12px rgba(23,32,27,.18);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Manrope,system-ui,sans-serif;background:var(--kagit);color:var(--murekkep);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-a{color:inherit}
-img{display:block;max-width:100%}
-.kap{max-width:1160px;margin:0 auto;padding:0 22px}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:15px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-ana{background:var(--yesil);color:#fff}
-.btn-ana:hover{background:var(--yesil2)}
-.btn-hat{background:transparent;color:var(--murekkep);box-shadow:inset 0 0 0 1.5px var(--murekkep)}
-.btn svg{width:20px;height:20px}
-.etiket{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--yesil)}
-section{padding:96px 0}
-.bas{max-width:720px;margin-bottom:48px}
-.bas h2{font-size:clamp(32px,4.4vw,50px);margin:10px 0 14px}
-.bas p{color:var(--soluk);font-size:18px}
+section{padding:130px 0;position:relative}
+.bas{max-width:820px;margin-bottom:60px}
+.bas h2{font-size:clamp(32px,4.4vw,58px);font-weight:700;text-transform:uppercase;margin:20px 0 18px}
+.bas p{color:var(--soluk);font-size:19px;max-width:640px}
 
 /* üst bar */
-.ust{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-.ust.golgeli{border-color:var(--cizgi)}
-.ust .kap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
-.logo b{color:var(--yesil)}
-.menu{display:flex;gap:28px;align-items:center;font-weight:600;font-size:15px}
-.menu a{text-decoration:none;color:var(--soluk)}
-.menu a:hover{color:var(--murekkep)}
-.menu .btn{padding:10px 18px;font-size:15px;color:#fff}
-.dil{font-size:13px;font-weight:700;color:var(--soluk);text-decoration:none;border:1px solid var(--cizgi);padding:4px 9px;border-radius:8px}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+header.golgeli{background:rgba(11,11,12,.86);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 1px 0 var(--cizgi)}
+header .kap{display:flex;align-items:center;justify-content:space-between;height:78px}
+nav{display:flex;align-items:center;gap:32px;font-family:Saira;font-stretch:110%;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+nav a:not(.btn){color:var(--soluk);transition:color .2s;position:relative}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--papaya);transition:right .3s}
+nav a:not(.btn):hover{color:var(--metin)}
+nav a:not(.btn):hover::after{right:0}
+nav .btn{padding:12px 20px;font-size:12px}
+.dil{border:1px solid var(--cizgi);border-radius:6px;padding:2px 8px}
+.dil::after{display:none}
 
 /* giriş */
-.giris{padding:72px 0 88px}
-.giris .kap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
-.giris h1{font-size:clamp(40px,5.6vw,70px);margin:16px 0 22px}
-.giris h1 em{font-style:normal;color:var(--yesil);background:linear-gradient(transparent 68%,rgba(233,162,59,.45) 68%)}
-.giris p.alt{font-size:19px;color:var(--soluk);max-width:540px;margin-bottom:32px}
-.giris .butonlar{display:flex;gap:12px;flex-wrap:wrap}
-.guven{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:15px;color:var(--soluk);font-weight:600}
-.guven span{display:flex;align-items:center;gap:8px}
-.guven i{width:20px;height:20px;border-radius:50%;background:var(--yesil);display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.giris{min-height:100vh;padding:150px 0 70px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;isolation:isolate}
+.giris>.deri-zemin{position:absolute;inset:0;z-index:-3}
+.giris::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 60% 70% at 78% 40%,rgba(255,128,0,.20),transparent 60%),linear-gradient(180deg,transparent 60%,var(--zemin))}
+.giris .ust-izgara{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.giris h1{font-size:clamp(34px,4.3vw,66px);font-weight:800;text-transform:uppercase;margin:26px 0 28px;letter-spacing:-.015em}
+.giris h1 .p{display:block;background:linear-gradient(90deg,var(--papaya2),var(--papaya) 60%,#E05E00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.giris .alt{font-size:clamp(18px,1.5vw,20px);color:var(--soluk);max-width:560px;margin-bottom:40px}
+.giris .alt b{color:var(--metin);font-weight:600}
+.butonlar{display:flex;flex-wrap:wrap;gap:14px}
+.govde{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.govde path{fill:none;stroke-linecap:round}
+.govde .g1{stroke:url(#papayaGecis);stroke-width:2.5;filter:drop-shadow(0 0 10px rgba(255,128,0,.75));stroke-dasharray:3000;stroke-dashoffset:3000;animation:ciz 2.6s .25s cubic-bezier(.65,0,.2,1) forwards}
+.govde .g2{stroke:rgba(201,198,194,.22);stroke-width:1.2;stroke-dasharray:3000;stroke-dashoffset:3000;animation:ciz 3s .45s cubic-bezier(.65,0,.2,1) forwards}
+.govde .g3{stroke:rgba(255,128,0,.25);stroke-width:1;stroke-dasharray:3000;stroke-dashoffset:3000;animation:ciz 3.2s .6s cubic-bezier(.65,0,.2,1) forwards}
 
-/* önce-sonra */
-.oncesonra{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--golge);aspect-ratio:1200/750;background:#ddd;user-select:none;touch-action:pan-y;cursor:ew-resize}
-.oncesonra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.oncesonra .ust-resim{clip-path:inset(0 0 0 var(--x,50%))}
-.oncesonra .tutamak{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
-.oncesonra .tutamak::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--murekkep);box-shadow:var(--golge)}
-.oncesonra .rozet{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(23,32,27,.78);color:#fff}
-.oncesonra .rozet.sol{left:14px}
-.oncesonra .rozet.sag{right:14px;background:var(--yesil)}
-.giris-alt{margin-top:14px;font-size:14px;color:var(--soluk);text-align:center}
+/* telemetri paneli */
+.telemetri{position:relative;width:min(470px,100%);margin-left:auto;border-radius:var(--aero);padding:22px;transform:perspective(1400px) rotateY(-12deg) rotateX(4deg);animation:suzul 7s ease-in-out infinite;box-shadow:0 60px 120px -40px #000,0 0 0 1px rgba(255,255,255,.05),0 30px 90px -50px rgba(255,128,0,.6)}
+@keyframes suzul{50%{transform:perspective(1400px) rotateY(-9deg) rotateX(2deg) translateY(-10px)}}
+.t-ust{display:flex;justify-content:space-between;align-items:center;font-family:Saira;font-stretch:120%;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soluk);margin:4px 6px 14px}
+.t-canli{display:flex;align-items:center;gap:8px;color:var(--papaya)}
+.t-canli i{width:8px;height:8px;border-radius:50%;background:var(--papaya);box-shadow:0 0 0 0 rgba(255,128,0,.7);animation:nabiz 1.6s infinite}
+@keyframes nabiz{70%{box-shadow:0 0 0 10px rgba(255,128,0,0)}100%{box-shadow:0 0 0 0 rgba(255,128,0,0)}}
+.t-ekran{position:relative;border-radius:24px 4px 24px 4px;overflow:hidden;aspect-ratio:1200/750;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.t-ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s,transform 5s linear}
+.t-ekran img.gorunur{opacity:1;transform:scale(1)}
+.t-ekran::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.75))}
+.t-ad{position:absolute;left:16px;bottom:12px;z-index:2;font-family:Saira;font-stretch:120%;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.t-satirlar{display:grid;gap:12px;margin:20px 6px 6px}
+.t-satir{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:12px;font-family:Saira;font-stretch:115%;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--krom)}
+.t-cubuk{height:6px;border-radius:3px;background:#262324;overflow:hidden}
+.t-cubuk i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9a4b00,var(--papaya));box-shadow:0 0 10px rgba(255,128,0,.7);animation:dol 1.4s cubic-bezier(.3,.8,.2,1) forwards}
+@keyframes dol{to{width:100%}}
+.t-satir b{text-align:right;color:var(--papaya);font-weight:700;opacity:0;animation:belir .3s forwards}
+@keyframes belir{to{opacity:1}}
+.t-alt{display:flex;justify-content:space-between;align-items:flex-end;margin:20px 6px 4px;padding-top:18px;border-top:1px dashed rgba(201,198,194,.16)}
+.t-alt span{font-family:Saira;font-stretch:115%;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--soluk)}
+.t-alt b{font-family:Saira;font-stretch:125%;font-size:40px;font-weight:800;line-height:1;color:var(--metin)}
+.t-alt b em{font-style:normal;color:var(--papaya)}
+.t-rozet{position:absolute;right:-18px;top:68px;z-index:3;padding:10px 14px;border-radius:14px 3px 14px 3px;background:var(--papaya);color:#140A00;font-family:Saira;font-stretch:120%;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 14px 30px -10px rgba(255,128,0,.8)}
 
-/* sorun */
-.sorun{background:var(--murekkep);color:var(--kagit)}
-.sorun .etiket{color:var(--safran)}
-.sorun .bas p{color:#B9BFB9}
-.kartlar3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.skart{background:#212C26;border:1px solid #2E3A33;border-radius:var(--r);padding:30px}
-.skart .no{font-family:"Bricolage Grotesque";font-size:44px;font-weight:800;color:var(--safran);line-height:1}
-.skart h3{font-size:22px;margin:14px 0 8px}
-.skart p{color:#B9BFB9;font-size:16px}
+/* panel şeridi */
+.serit{margin-top:70px;display:grid;grid-template-columns:repeat(3,1fr);border-radius:var(--aero);overflow:hidden;box-shadow:inset 0 0 0 1px var(--cizgi)}
+.serit div{padding:26px 30px;display:flex;align-items:baseline;gap:16px;border-right:1px solid var(--cizgi)}
+.serit div:last-child{border-right:0}
+.serit b{font-family:Saira;font-stretch:125%;font-size:30px;font-weight:800;color:var(--papaya)}
+.serit span{font-family:Saira;font-stretch:110%;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--krom)}
+
+/* ekranlar */
+.vitrin-ust{padding-top:40px}
+.bezel{position:relative;padding:14px;border-radius:var(--aero);box-shadow:0 50px 100px -40px #000,inset 0 0 0 1px rgba(255,255,255,.06)}
+.bezel .ekran{border-radius:30px 4px 30px 4px;overflow:hidden;background:#000}
+.bezel .ekran img{width:100%;height:auto;aspect-ratio:1200/750;object-fit:cover}
+.bezel .vida{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#777,#222)}
+.bezel .vida.a{top:4px;left:50%}.bezel .vida.b{bottom:4px;left:50%}
+.karusel{position:relative;perspective:1600px;height:clamp(240px,36vw,470px);touch-action:pan-y;user-select:none}
+.karusel .slayt{position:absolute;left:50%;top:0;width:min(720px,64%);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.2,1),opacity .8s,filter .8s;cursor:pointer;will-change:transform}
+.karusel .slayt.aktif{cursor:grab}
+.karusel .slayt img{pointer-events:none}
+.k-alt{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:34px}
+.k-ok{width:54px;height:54px;border:0;border-radius:18px 3px 18px 3px;background:#151415;box-shadow:inset 0 0 0 1px var(--cizgi);color:var(--papaya);cursor:pointer;display:grid;place-items:center;transition:background .25s,box-shadow .25s}
+.k-ok:hover{background:var(--papaya);color:#140A00;box-shadow:none}
+.k-ok svg{width:22px;height:22px}
+.k-bilgi{min-width:240px;text-align:center}
+.k-bilgi b{display:block;font-family:Saira;font-stretch:125%;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.k-bilgi span{font-family:Saira;font-stretch:115%;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--papaya)}
+.k-noktalar{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.k-noktalar button{width:26px;height:4px;border:0;border-radius:2px;background:#3a3637;cursor:pointer;padding:0;transition:background .3s,width .3s}
+.k-noktalar button[aria-current=true]{background:var(--papaya);width:46px}
+
+/* neden */
+.sorunlar{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sorun{border-radius:var(--aero);padding:46px 38px 40px;overflow:hidden}
+.sorun .no{font-family:Saira;font-stretch:125%;font-size:72px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,128,0,.8);margin-bottom:30px}
+.sorun h3{font-size:22px;text-transform:uppercase;margin-bottom:12px;font-weight:700}
+.sorun p{color:var(--soluk)}
+.sorun .hat{position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(255,128,0,.18)}
 
 /* paketler */
-.paketler{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.paket{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:22px;padding:32px 28px;display:flex;flex-direction:column;position:relative}
-.paket.one{border:2px solid var(--yesil);box-shadow:var(--golge)}
-.paket .serit{position:absolute;top:-13px;left:28px;background:var(--yesil);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.04em}
-.paket h3{font-size:24px}
-.paket .kim{color:var(--soluk);font-size:15px;margin:6px 0 22px;min-height:48px}
-.fiyat{font-family:"Bricolage Grotesque";font-weight:800;font-size:40px;line-height:1;letter-spacing:-.02em}
-.fiyat small{font-family:Manrope;font-size:15px;font-weight:600;color:var(--soluk);letter-spacing:0}
-.aylik{font-weight:700;color:var(--yesil);margin:8px 0 24px;font-size:16px}
-.paket ul{list-style:none;display:grid;gap:11px;margin-bottom:28px;flex:1}
-.paket li{display:flex;gap:10px;font-size:15.5px}
-.paket li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--yesil) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
-.paket .btn{justify-content:center}
+.paketler{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.paket{border-radius:var(--aero);padding:44px 36px 38px;display:flex;flex-direction:column}
+.paket.one{background-color:#1D1510;box-shadow:0 40px 90px -40px rgba(255,128,0,.55),inset 0 0 0 1px rgba(255,128,0,.5)}
+.paket .rozet{position:absolute;top:-12px;left:38px;z-index:2;font-family:Saira;font-stretch:120%;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:6px 14px;border-radius:12px 2px 12px 2px;background:var(--papaya);color:#140A00}
+.paket h3{font-size:22px;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.paket .kim{color:var(--soluk);font-size:15.5px;min-height:50px}
+.fiyat{font-family:Saira;font-stretch:125%;font-weight:800;font-size:clamp(30px,2.8vw,42px);margin:30px 0 4px;white-space:nowrap;letter-spacing:-.02em}
+.fiyat small{font-family:Barlow;font-stretch:100%;font-size:14px;font-weight:500;color:var(--soluk);letter-spacing:0}
+.aylik{font-family:Saira;font-stretch:115%;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--papaya);margin-bottom:28px}
+.paket ul{list-style:none;display:grid;gap:13px;margin-bottom:34px;flex:1;font-size:15.5px}
+.paket li{display:flex;gap:12px;align-items:flex-start}
+.paket li::before{content:"";flex:none;width:14px;height:2px;background:var(--papaya);margin-top:12px}
+.paket .btn{width:100%;z-index:1}
 
-/* karışık hesaplayıcı */
-.karisik{margin-top:28px;background:var(--kagit2);border-radius:22px;padding:34px;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center}
-.karisik h3{font-size:28px;margin-bottom:8px}
-.karisik p{color:var(--soluk)}
-.secimler{display:grid;gap:10px;margin-top:20px}
-.secim{display:flex;align-items:center;gap:12px;background:var(--beyaz);border:1.5px solid var(--cizgi);border-radius:14px;padding:14px 16px;cursor:pointer;font-weight:600;transition:border-color .15s}
-.secim:has(input:checked){border-color:var(--yesil)}
-.secim input{width:20px;height:20px;accent-color:var(--yesil)}
-.secim span.f{margin-left:auto;color:var(--soluk);font-weight:600;font-size:14px}
-.butce{display:none;gap:10px;align-items:center;margin:-2px 0 4px 32px;font-size:15px;color:var(--soluk)}
-.butce.acik{display:flex}
-.butce input{width:120px;padding:8px 10px;border:1.5px solid var(--cizgi);border-radius:10px;font:inherit;color:var(--murekkep);background:var(--beyaz)}
-.toplam{background:var(--murekkep);color:var(--kagit);border-radius:18px;padding:28px}
-.toplam .satir{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid #2E3A33}
-.toplam .satir:last-of-type{border:0}
-.toplam .satir b{font-family:"Bricolage Grotesque";font-size:28px}
-.toplam .not{font-size:13.5px;color:#9EA59F;margin:12px 0 18px}
-.toplam .btn{width:100%;justify-content:center;background:var(--safran);color:var(--murekkep)}
-
-/* süreç */
-.adimlar{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:a}
-.adim{border-top:3px solid var(--murekkep);padding-top:20px}
-.adim::before{counter-increment:a;content:"0" counter(a);font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;color:var(--yesil)}
-.adim h3{font-size:21px;margin:8px 0}
-.adim p{color:var(--soluk);font-size:15.5px}
+/* kokpit */
+.kokpit{margin-top:26px;display:grid;grid-template-columns:1.25fr 1fr;border-radius:var(--aero);overflow:hidden;box-shadow:inset 0 0 0 1px var(--cizgi)}
+.kokpit .sol{padding:48px 44px}
+.kokpit h3{font-size:28px;text-transform:uppercase;margin:16px 0 10px}
+.kokpit .sol>p{color:var(--soluk)}
+.kokpit .secimler{margin-top:30px}
+.kokpit .sag{padding:48px 44px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.okuma{padding:20px 22px;border-radius:var(--aero-k);background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 10px 30px rgba(0,0,0,.6);margin-bottom:14px}
+.okuma span{display:block;font-family:Saira;font-stretch:120%;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--soluk)}
+.okuma b{font-family:Saira;font-stretch:125%;font-size:40px;font-weight:800;color:var(--papaya);text-shadow:0 0 18px rgba(255,128,0,.45);font-variant-numeric:tabular-nums}
+.kokpit .not{font-size:14px;color:var(--soluk);margin:6px 0 22px}
 
 /* vitrin */
-.vitrin{background:var(--beyaz)}
-.vitrin-ana{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:center}
-.vitrin-bilgi h3{font-size:30px;margin:6px 0 4px}
-.vitrin-bilgi .yer{color:var(--soluk);font-weight:600}
-.vitrin-bilgi p{margin:16px 0 22px;color:var(--soluk)}
-.sekmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.sekme{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:14px;border:1.5px solid var(--cizgi);background:var(--kagit);cursor:pointer;font:inherit;font-weight:700;font-size:14px;color:var(--murekkep)}
-.sekme img{width:52px;height:34px;object-fit:cover;border-radius:8px}
-.sekme[aria-selected=true]{border-color:var(--yesil);background:#E3EDE6}
-.vitrin-not{margin-top:22px;font-size:14px;color:var(--soluk)}
+#ornekler{border-radius:80px 0 80px 0}
+.vitrin-ana{display:grid;grid-template-columns:1.6fr 1fr;gap:0;align-items:center}
+.vitrin-ana .bezel{z-index:1}
+.vitrin-ana .ekran{position:relative}
+.vitrin-ana .ekran img{transition:opacity .45s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.vitrin-ana .ekran.degis img{opacity:0;transform:scale(1.04)}
+.v-kart{position:relative;z-index:2;margin-left:-60px;border-radius:var(--aero);padding:42px 38px 36px;box-shadow:0 40px 90px -30px #000,inset 0 0 0 1px var(--cizgi)}
+.v-say{display:flex;align-items:baseline;gap:10px;font-family:Saira;font-stretch:125%;font-weight:800;line-height:1}
+.v-say b{font-size:64px;color:transparent;-webkit-text-stroke:1px var(--papaya)}
+.v-say span{font-size:16px;color:var(--soluk)}
+.v-kart h3{font-size:clamp(24px,2.3vw,32px);text-transform:uppercase;margin:16px 0 6px}
+.v-kart .yer{font-family:Saira;font-stretch:115%;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--papaya);margin-bottom:18px}
+.v-kart p{color:var(--soluk);font-size:15.5px;margin-bottom:22px;min-height:72px}
+.v-cipler{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.v-cipler span{font-family:Saira;font-stretch:115%;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px;border-radius:10px 2px 10px 2px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px var(--cizgi);color:var(--krom)}
+.v-eylem{display:flex;gap:10px;align-items:center}
+.v-eylem .btn{flex:1}
+.v-eylem .k-ok{width:54px;height:54px;flex:none}
+.sekmeler{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:48px}
+.sekme{position:relative;overflow:hidden;padding:8px 8px 14px;border:0;border-radius:var(--aero-k);background:#121112;box-shadow:inset 0 0 0 1px var(--cizgi);color:var(--soluk);font:600 11.5px Saira;font-stretch:115%;letter-spacing:.1em;text-transform:uppercase;text-align:left;cursor:pointer;transition:box-shadow .25s,color .25s,transform .25s}
+.sekme:hover{transform:translateY(-3px)}
+.sekme img{border-radius:16px 3px 16px 3px;aspect-ratio:16/10;object-fit:cover;margin-bottom:10px;opacity:.45;filter:grayscale(.7);transition:opacity .3s,filter .3s}
+.sekme .no{position:absolute;top:14px;left:16px;font-family:Saira;font-stretch:125%;font-weight:800;font-size:13px;color:var(--metin);text-shadow:0 1px 6px #000}
+.sekme .ilerleme{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--papaya);box-shadow:0 0 10px var(--papaya)}
+.sekme[aria-selected=true] .ilerleme{animation:ilerle var(--sure,6s) linear forwards}
+@keyframes ilerle{to{width:100%}}
+.sekme[aria-selected=true],.sekme:hover{box-shadow:inset 0 0 0 1px var(--papaya);color:var(--metin)}
+.sekme[aria-selected=true] img,.sekme:hover img{opacity:1;filter:none}
+.vitrin-not{margin-top:24px;font-size:13.5px;color:var(--soluk)}
+
+/* pist */
+.pist svg{width:100%;height:120px;display:block;margin-bottom:10px}
+.pist .yol{fill:none;stroke:#2e2a2b;stroke-width:14;stroke-linecap:round}
+.pist .serit-cizgi{fill:none;stroke:var(--papaya);stroke-width:2;stroke-dasharray:14 12;animation:akis 1.4s linear infinite}
+@keyframes akis{to{stroke-dashoffset:-26}}
+.adimlar{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.adim{border-radius:var(--aero-k);padding:30px 28px}
+.adim .no{font-family:Saira;font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.2em;color:var(--papaya)}
+.adim h3{font-size:20px;text-transform:uppercase;margin:14px 0 10px}
+.adim p{color:var(--soluk);font-size:15.5px}
 
 /* ödeme */
-.odeme{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.okart{background:var(--beyaz);border:1px solid var(--cizgi);border-radius:var(--r);padding:28px}
-.okart .ik{width:46px;height:46px;border-radius:12px;background:#E3EDE6;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-.okart h3{font-size:20px;margin-bottom:6px}
+.odeme{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.okart{border-radius:var(--aero);padding:38px 34px}
+.okart .ik{width:54px;height:54px;border-radius:16px 3px 16px 3px;display:grid;place-items:center;margin-bottom:24px;box-shadow:inset 0 0 0 1px rgba(255,128,0,.4);color:var(--papaya)}
+.okart .ik svg{width:24px;height:24px}
+.okart h3{font-size:19px;text-transform:uppercase;margin-bottom:10px}
 .okart p{color:var(--soluk);font-size:15.5px}
 
 /* sss */
-.sss{max-width:820px}
-.sss details{border-bottom:1px solid var(--cizgi);padding:6px 0}
-.sss summary{list-style:none;cursor:pointer;font-weight:700;font-size:18px;padding:16px 40px 16px 0;position:relative}
+.sss-izgara{display:grid;grid-template-columns:1fr 1.6fr;gap:70px}
+.sss{border-radius:var(--aero);padding:14px 40px}
+.sss details{border-bottom:1px dashed rgba(201,198,194,.16)}
+.sss details:last-child{border-bottom:0}
+.sss summary{list-style:none;cursor:pointer;padding:24px 44px 24px 0;font-weight:600;font-size:18px;position:relative}
 .sss summary::-webkit-details-marker{display:none}
-.sss summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;font-weight:500;color:var(--yesil);transition:transform .2s}
-.sss details[open] summary::after{transform:rotate(45deg)}
-.sss details p{color:var(--soluk);padding:0 0 18px;max-width:700px}
+.sss summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--papaya);border-bottom:2px solid var(--papaya);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
+.sss details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.sss details p{color:var(--soluk);padding:0 44px 24px 0}
 
 /* son çağrı */
-.son{background:var(--yesil);color:#fff;text-align:center;border-radius:28px;padding:72px 28px;margin:0 22px}
-.son h2{font-size:clamp(32px,4.6vw,54px);max-width:780px;margin:0 auto 16px}
-.son p{color:#CFE1D6;font-size:18px;max-width:560px;margin:0 auto 30px}
-.son .btn{background:#fff;color:var(--yesil)}
-footer{padding:48px 0 110px;color:var(--soluk);font-size:14.5px}
-footer .kap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a{text-decoration:none}
+.son{width:min(1220px,92vw);margin:0 auto 130px;border-radius:70px 8px 70px 8px;padding:100px 60px;text-align:center;background:linear-gradient(135deg,#FF9A33,#FF8000 45%,#E86A00);color:#140A00;overflow:hidden}
+.son.deri::before{opacity:.25;mix-blend-mode:multiply}
+.son.dikis::after{inset:14px;border-color:rgba(20,10,0,.4)}
+.son h2{font-size:clamp(34px,5.4vw,74px);text-transform:uppercase;font-weight:800;max-width:980px;margin:0 auto 22px}
+.son p{font-size:19px;margin-bottom:40px;opacity:.82}
+.son .btn{background:#0B0B0C;color:var(--metin);box-shadow:0 14px 40px -14px rgba(0,0,0,.7)}
+.son .btn:hover{transform:translateY(-2px)}
+.son .govde-k{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.35}
 
-/* yüzen whatsapp (mobil) */
-.yuzen{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;display:none;justify-content:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.35)}
+footer{padding:40px 0;color:var(--soluk);font-size:14.5px;box-shadow:0 -1px 0 var(--cizgi)}
+footer .kap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+footer a:hover{color:var(--papaya)}
+footer b{color:var(--metin);font-family:Saira;font-stretch:125%;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.yuzen{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none}
 
-@media (max-width:980px){
-  .giris .kap,.vitrin-ana,.karisik{grid-template-columns:1fr}
-  .paketler,.kartlar3,.odeme{grid-template-columns:1fr}
+.gor{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.gor.acik{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.gor{opacity:1;transform:none}*{animation:none!important}.govde path{stroke-dashoffset:0}.t-cubuk i{width:100%}.t-satir b{opacity:1}.t-ekran img.gorunur{transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:1000px){
+  nav a:not(.btn):not(.dil){display:none}
+  section{padding:90px 0}
+  .giris{min-height:auto}
+  .giris .ust-izgara,.sorunlar,.paketler,.odeme,.kokpit,.vitrin-ana,.sss-izgara{grid-template-columns:1fr}
+  .v-kart{margin:-30px 14px 0}
+  .telemetri{margin:10px auto 0;transform:none;animation:none}.t-rozet{right:10px}
+  .karusel .slayt{width:78%}
   .adimlar{grid-template-columns:1fr 1fr}
-  .menu a:not(.btn):not(.dil){display:none}
-  .paket .kim{min-height:0}
+  .pist svg{display:none}
+  .sekmeler{grid-template-columns:repeat(3,1fr)}
+  .sss-izgara{gap:10px}
+  .serit{grid-template-columns:1fr}.serit div{border-right:0;border-bottom:1px solid var(--cizgi)}
 }
-@media (max-width:620px){
-  body{font-size:16px}
-  section{padding:68px 0}
-  .giris{padding:36px 0 60px}
-  .giris .kap{gap:36px}
+@media (max-width:600px){
+  nav .btn{display:none}
+  .giris{padding:120px 0 50px}
   .adimlar{grid-template-columns:1fr}
-  .karisik{padding:22px}
-  .menu .btn{display:none}
+  .sekmeler{grid-template-columns:repeat(2,1fr)}
+  .kokpit .sol,.kokpit .sag{padding:32px 24px}
+  .sss{padding:6px 24px}
+  .son{padding:64px 24px;border-radius:40px 6px 40px 6px}
   .yuzen{display:flex}
-  .son{margin:0 12px;padding:56px 20px}
+  footer{padding-bottom:100px}
+  .butonlar .btn{width:100%}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
 
-<header class="ust" id="ust">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="papayaGecis" x1="0" x2="1"><stop offset="0" stop-color="#FF8000" stop-opacity="0"/><stop offset=".35" stop-color="#FF8000"/><stop offset="1" stop-color="#FFB060"/></linearGradient>
+      </defs>
+</svg>
+
+<header id="ust">
   <div class="kap">
-    <a class="logo" href="#">Esnaf<b>Sitem</b></a>
-    <nav class="menu">
+    <a class="logo" href="#" aria-label="Esnaf Sitem ana sayfa">
+      <svg viewBox="0 0 34 24" aria-hidden="true"><path d="M31 3.5H15.5C11 3.5 9 5.6 9 8.2S11 12 15 12h5.5c4 0 6 1.6 6 4.1S24.3 20.5 19.5 20.5H3" fill="none" stroke="#FF8000" stroke-width="4.6" transform="skewX(-14) translate(5 0)"/><path d="M33 3.5h-3" stroke="#FFB060" stroke-width="4.6" transform="skewX(-14) translate(5 0)"/></svg>
+      Esnaf Sitem
+    </a>
+    <nav>
       <a href="#paketler">Paketler</a>
       <a href="#ornekler">Örnekler</a>
-      <a href="#surec">Nasıl çalışır</a>
+      <a href="#surec">Süreç</a>
       <a href="#sss">Sorular</a>
       <a href="hesap/">Hesabım</a>
       <a class="dil" href="https://ademdastan73-svg.github.io/mainstreet-revamp/" hreflang="en">EN</a>
-      <a class="btn btn-ana wa" href="#iletisim">Ücretsiz örnek iste</a>
+      <a class="btn btn-ana wa" href="#iletisim">Ücretsiz örnek</a>
     </nav>
   </div>
 </header>
 
 <main>
 <section class="giris">
-  <div class="kap">
+  <div class="deri-zemin deri"></div>
+  <svg class="govde" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <path class="g2" d="M-40 760 C 260 740, 520 560, 820 470 S 1320 300, 1660 250"/>
+    <path class="g1" d="M-40 820 C 320 810, 600 620, 900 520 C 1150 440, 1380 400, 1660 330"/>
+    <path class="g3" d="M-40 870 C 380 860, 680 700, 980 590 S 1460 470, 1660 430"/>
+  </svg>
+  <div class="kap ust-izgara">
     <div>
-      <span class="etiket">Oteller · restoranlar · klinikler · esnaf</span>
-      <h1>Müşteriniz sizi internette arıyor. <em>Bulabiliyor mu?</em></h1>
-      <p class="alt">İşletmenize özel web sitesini önce ücretsiz hazırlıyoruz. Sitenizi görüyorsunuz, beğenirseniz yayına alıyoruz. Beğenmezseniz hiçbir yükümlülüğünüz yok.</p>
+      <span class="etiket">001 <b>/</b> Oteller · Restoranlar · Klinikler · Esnaf</span>
+      <h1>Müşteriniz sizi internette arıyor. <span class="p">Bulabiliyor mu?</span></h1>
+      <p class="alt">İşletmenize özel web sitesini <b>önce ücretsiz</b> hazırlıyoruz. Görüyorsunuz, beğenirseniz yayına alıyoruz. Beğenmezseniz hiçbir yükümlülüğünüz yok.</p>
       <div class="butonlar">
         <a class="btn btn-ana wa" href="#iletisim">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
-          WhatsApp'tan ücretsiz örnek iste
+          WhatsApp'tan örnek iste
         </a>
         <a class="btn btn-hat" href="#paketler">Paketleri gör</a>
       </div>
-      <div class="guven">
-        <span><i>✓</i>Önce örnek, sonra karar</span>
-        <span><i>✓</i>Telefonda kusursuz</span>
-        <span><i>✓</i>Aylık bakım dahil</span>
-      </div>
     </div>
-    <div>
-      <div class="oncesonra" data-x="50">
-        <img src="vitrin/morisi-eski.jpg" alt="Morisi Konak'ın eski görünümü" width="1200" height="750">
-        <img class="ust-resim" src="vitrin/morisi-yeni.jpg" alt="Morisi Konak için hazırladığımız yeni site" width="1200" height="750">
-        <div class="tutamak"></div>
-        <span class="rozet sol">Önce</span><span class="rozet sag">Sonra</span>
+
+    <div class="telemetri deri dikis" aria-hidden="true">
+      <span class="t-rozet">Ücretsiz</span>
+      <div class="t-ust"><span class="t-canli"><i></i>Örnek site · canlı</span><span>Esnaf Sitem</span></div>
+      <div class="t-ekran" id="tEkran"><span class="t-ad" id="tAd"></span></div>
+      <div class="t-satirlar">
+        <div class="t-satir"><span>Tasarım</span><div class="t-cubuk"><i style="animation-delay:.5s"></i></div><b style="animation-delay:1.7s">100</b></div>
+        <div class="t-satir"><span>Mobil uyum</span><div class="t-cubuk"><i style="animation-delay:.9s"></i></div><b style="animation-delay:2.1s">100</b></div>
+        <div class="t-satir"><span>Google</span><div class="t-cubuk"><i style="animation-delay:1.3s"></i></div><b style="animation-delay:2.5s">100</b></div>
+        <div class="t-satir"><span>ChatGPT</span><div class="t-cubuk"><i style="animation-delay:1.7s"></i></div><b style="animation-delay:2.9s">100</b></div>
       </div>
-      <p class="giris-alt">Çizgiyi kaydırın: Alaçatı'daki Morisi Konak için hazırladığımız örnek site</p>
+      <div class="t-alt"><span>Ön ödeme</span><b><em>$</em>0</b></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="kap">
+    <div class="serit karbon">
+      <div><b>01</b><span>Önce örnek, sonra karar</span></div>
+      <div><b>02</b><span>Telefonda kusursuz</span></div>
+      <div><b>03</b><span>Aylık bakım dahil</span></div>
     </div>
   </div>
 </section>
 
-<section class="sorun">
-  <div class="kap">
-    <div class="bas">
-      <span class="etiket">Neden şimdi?</span>
-      <h2>Siteniz yoksa ya da eskiyse, müşteri rakibinize gidiyor.</h2>
-      <p>Bugün insanlar bir otel, restoran ya da doktor seçmeden önce telefondan bakıyor. Artık ChatGPT'ye de soruyorlar.</p>
+<section class="vitrin-ust" aria-label="Örnek siteler">
+  <div class="kap gor">
+    <div class="karusel" id="karusel" aria-roledescription="kaydırmalı galeri"></div>
+    <div class="k-alt">
+      <button class="k-ok" id="kGeri" type="button" aria-label="Önceki site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5 8 12l7 7"/></svg></button>
+      <div class="k-bilgi" aria-live="polite"><b id="kAd"></b><span id="kYer"></span></div>
+      <button class="k-ok" id="kIleri" type="button" aria-label="Sonraki site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
-    <div class="kartlar3">
-      <div class="skart"><div class="no">01</div><h3>Bulunamamak</h3><p>Web siteniz yoksa Google'da ve haritada güven veren bir yeriniz yok. Müşteri bir sonraki işletmeye geçiyor.</p></div>
-      <div class="skart"><div class="no">02</div><h3>Eski görünmek</h3><p>Telefonda kayan, açılmayan, "güvenli değil" uyarısı veren bir site, işletmenizi olduğundan küçük gösteriyor.</p></div>
-      <div class="skart"><div class="no">03</div><h3>ChatGPT'de yok olmak</h3><p>"Alaçatı'da iyi bir butik otel öner" diye sorulduğunda yapay zekâ sizi tanımıyorsa, sizi önermiyor.</p></div>
+    <div class="k-noktalar" id="kNokta"></div>
+  </div>
+</section>
+
+<section id="neden">
+  <div class="kap">
+    <div class="bas gor">
+      <span class="etiket">002 <b>/</b> Neden şimdi?</span>
+      <h2>Siteniz yoksa müşteri <span class="p">rakibinize</span> gidiyor.</h2>
+      <p>İnsanlar bir otel, restoran ya da doktor seçmeden önce telefondan bakıyor. Artık ChatGPT'ye de soruyorlar.</p>
+    </div>
+    <div class="sorunlar gor">
+      <div class="sorun deri dikis gri"><span class="hat"></span><div class="no">01</div><h3>Bulunamamak</h3><p>Web siteniz yoksa Google'da ve haritada güven veren bir yeriniz yok. Müşteri bir sonraki işletmeye geçiyor.</p></div>
+      <div class="sorun deri dikis gri"><span class="hat"></span><div class="no">02</div><h3>Eski görünmek</h3><p>Telefonda kayan, açılmayan, "güvenli değil" uyarısı veren bir site, işletmenizi olduğundan küçük gösteriyor.</p></div>
+      <div class="sorun deri dikis gri"><span class="hat"></span><div class="no">03</div><h3>ChatGPT'de yok olmak</h3><p>"Alaçatı'da iyi bir butik otel öner" diye sorulduğunda yapay zekâ sizi tanımıyorsa, sizi önermiyor.</p></div>
     </div>
   </div>
 </section>
 
-<section id="paketler">
+<section id="paketler" style="padding-top:0">
   <div class="kap">
-    <div class="bas">
-      <span class="etiket">Paketler ve fiyatlar</span>
-      <h2>İhtiyacınız olanı seçin. Fiyatlar açık, sürpriz yok.</h2>
+    <div class="bas gor">
+      <span class="etiket">003 <b>/</b> Paketler ve fiyatlar</span>
+      <h2>Fiyatlar açık. <span class="p">Sürpriz yok.</span></h2>
       <p>Tek bir paketle başlayabilir ya da birkaçını birleştirebilirsiniz. Aylık ücretler bakım, güncelleme ve destek içindir. İstediğiniz zaman bırakabilirsiniz.</p>
     </div>
-    <div class="paketler">
-      <article class="paket one">
-        <span class="serit">EN ÇOK TERCİH EDİLEN</span>
+    <div class="paketler gor">
+      <article class="paket one deri dikis">
+        <span class="rozet">En çok tercih edilen</span>
         <h3>Web sitesi</h3>
         <p class="kim">Sitesi olmayan ya da sitesi eskiyen işletmeler için.</p>
-        <div class="fiyat">20.000 TL <small>kurulum</small></div>
-        <div class="aylik">+ aylık 1.000 TL</div>
+        <div class="fiyat">$390 <small>kurulum</small></div>
+        <div class="aylik">+ aylık $20</div>
         <ul>
           <li>İşletmenize özel tasarım, hazır şablon değil</li>
           <li>Telefonda ve bilgisayarda kusursuz</li>
@@ -271,11 +371,11 @@ footer a{text-decoration:none}
         </ul>
         <a class="btn btn-ana wa" data-paket="Web sitesi" href="#iletisim">Önce ücretsiz örneği gör</a>
       </article>
-      <article class="paket">
+      <article class="paket deri dikis gri">
         <h3>ChatGPT görünürlüğü</h3>
         <p class="kim">Sitesi olan ama yapay zekâda ve Google'da çıkmayan işletmeler için.</p>
-        <div class="fiyat">5.000 TL <small>kurulum</small></div>
-        <div class="aylik">+ aylık 500 TL</div>
+        <div class="fiyat">$99 <small>kurulum</small></div>
+        <div class="aylik">+ aylık $10</div>
         <ul>
           <li>ChatGPT, Gemini ve Google'ın sizi doğru tanıması</li>
           <li>İşletme bilgilerinizin her yerde aynı ve doğru olması</li>
@@ -285,7 +385,7 @@ footer a{text-decoration:none}
         </ul>
         <a class="btn btn-hat wa" data-paket="ChatGPT görünürlüğü" href="#iletisim">Bilgi al</a>
       </article>
-      <article class="paket">
+      <article class="paket deri dikis gri">
         <h3>Instagram ve Facebook reklamı</h3>
         <p class="kim">Daha çok rezervasyon, masa ya da randevu isteyen işletmeler için.</p>
         <div class="fiyat">%30 <small>yönetim ücreti</small></div>
@@ -300,63 +400,49 @@ footer a{text-decoration:none}
       </article>
     </div>
 
-    <div class="karisik" id="karisik">
-      <div>
+    <div class="kokpit gor" id="karisik">
+      <div class="sol deri">
         <span class="etiket">Karışık paket</span>
-        <h3>Birkaçını birden mi istiyorsunuz?</h3>
-        <p>İstediklerinizi seçin, toplamı hemen görün. Birden fazla paket alana kurulumda özel fiyat yapıyoruz.</p>
+        <h3>Kendi paketinizi kurun</h3>
+        <p>İstediklerinizi açın, toplamı hemen görün. Birden fazla paket alana kurulumda özel fiyat yapıyoruz.</p>
         <div class="secimler">
-          <label class="secim"><input type="checkbox" value="site" checked> Web sitesi <span class="f">20.000 TL + 1.000 TL/ay</span></label>
-          <label class="secim"><input type="checkbox" value="ai"> ChatGPT görünürlüğü <span class="f">5.000 TL + 500 TL/ay</span></label>
+          <label class="secim"><input type="checkbox" value="site" checked> Web sitesi <span class="f">$390 + $20/ay</span></label>
+          <label class="secim"><input type="checkbox" value="ai"> ChatGPT görünürlüğü <span class="f">$99 + $10/ay</span></label>
           <label class="secim"><input type="checkbox" value="reklam"> Instagram ve Facebook reklamı <span class="f">bütçenin %30'u</span></label>
-          <div class="butce" id="butce">Aylık reklam bütçesi: <input type="number" id="butceGir" min="0" step="500" value="5000" inputmode="numeric"> TL</div>
+          <div class="butce" id="butce">Aylık reklam bütçesi: $ <input type="number" id="butceGir" min="0" step="10" value="100" inputmode="numeric"></div>
         </div>
       </div>
-      <div class="toplam" aria-live="polite">
-        <div class="satir"><span>Kurulum (bir kez)</span><b id="tKur">20.000 TL</b></div>
-        <div class="satir"><span>Her ay</span><b id="tAy">1.000 TL</b></div>
-        <p class="not" id="tNot">Reklam bütçesi ayrıca doğrudan Meta'ya ödenir.</p>
-        <a class="btn wa" id="karisikBtn" href="#iletisim">Bu paketi WhatsApp'tan sor</a>
+      <div class="sag karbon" aria-live="polite">
+        <div class="okuma"><span>Kurulum · bir kez</span><b id="tKur">$390</b></div>
+        <div class="okuma"><span>Her ay</span><b id="tAy">$20</b></div>
+        <p class="not" id="tNot">Önce ücretsiz örneğinizi görürsünüz.</p>
+        <a class="btn btn-ana wa" id="karisikBtn" href="#iletisim">Bu paketi sor</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="surec" style="padding-top:24px">
+<section id="ornekler" class="deri">
   <div class="kap">
-    <div class="bas">
-      <span class="etiket">Nasıl çalışır?</span>
-      <h2>Ödeme yapmadan önce sitenizi görürsünüz.</h2>
+    <div class="bas gor">
+      <span class="etiket">004 <b>/</b> Örnek çalışmalar</span>
+      <h2>Her işletmeye <span class="p">kendi karakteri.</span></h2>
+      <p>Türkiye'den işletmeler için hazırladığımız siteler. Hiçbiri şablon değil, her biri sıfırdan tasarlandı.</p>
     </div>
-    <div class="adimlar">
-      <div class="adim"><h3>Yazın</h3><p>WhatsApp'tan işletmenizin adını yazmanız yeterli. Gerisini biz araştırırız.</p></div>
-      <div class="adim"><h3>Ücretsiz örnek</h3><p>Birkaç gün içinde işletmenize özel örnek sitenizin linkini gönderiyoruz.</p></div>
-      <div class="adim"><h3>Beğenirseniz yayın</h3><p>İstediğiniz değişiklikleri yapıyor, sitenizi kendi alan adınızla yayına alıyoruz.</p></div>
-      <div class="adim"><h3>Biz bakarız</h3><p>Fiyat, fotoğraf, menü değişikliği... Her ay bakım bizde. Siz işinize bakın.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="vitrin" id="ornekler">
-  <div class="kap">
-    <div class="bas">
-      <span class="etiket">Örnek çalışmalar</span>
-      <h2>Türkiye'den işletmeler için hazırladığımız siteler</h2>
-      <p>Her biri o işletmenin karakterine göre sıfırdan tasarlandı. Çizgiyi kaydırarak eski ve yeni hâlini karşılaştırın.</p>
-    </div>
-    <div class="vitrin-ana">
-      <div class="oncesonra" id="vitrinOS" data-x="50">
-        <img id="vEski" src="vitrin/cunda-eski-tr.jpg" alt="" width="1200" height="750" loading="lazy">
-        <img id="vYeni" class="ust-resim" src="vitrin/cunda-yeni.jpg" alt="" width="1200" height="750" loading="lazy">
-        <div class="tutamak"></div>
-        <span class="rozet sol">Önce</span><span class="rozet sag">Sonra</span>
-      </div>
-      <div class="vitrin-bilgi">
-        <span class="etiket" id="vTur"></span>
+    <div class="vitrin-ana gor">
+      <div class="bezel karbon"><span class="vida a"></span><span class="vida b"></span><div class="ekran" id="vEkran"><img id="vYeni" src="vitrin/cunda-yeni.jpg" alt="" width="1200" height="750" loading="lazy"></div></div>
+      <div class="v-kart deri dikis">
+        <div class="v-say"><b id="vNo">01</b><span>/ 05</span></div>
+        <span class="etiket" id="vTur" style="margin-top:22px"></span>
         <h3 id="vAd"></h3>
         <div class="yer" id="vYer"></div>
         <p id="vNot"></p>
-        <a class="btn btn-ana" id="vLink" href="#" target="_blank" rel="noopener">Siteyi aç ↗</a>
+        <div class="v-cipler" id="vCip"></div>
+        <div class="v-eylem">
+          <button class="k-ok" id="vGeri" type="button" aria-label="Önceki örnek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5 8 12l7 7"/></svg></button>
+          <a class="btn btn-ana" id="vLink" href="#" target="_blank" rel="noopener">Siteyi aç ↗</a>
+          <button class="k-ok" id="vIleri" type="button" aria-label="Sonraki örnek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
       </div>
     </div>
     <div class="sekmeler" role="tablist" id="sekmeler"></div>
@@ -364,28 +450,50 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section id="odeme">
+<section id="surec">
   <div class="kap">
-    <div class="bas">
-      <span class="etiket">Ödeme</span>
-      <h2>Size en kolay gelen yolla ödeyin.</h2>
-      <p>Ödeme ancak sitenizi görüp onay verdikten sonra başlar.</p>
+    <div class="bas gor">
+      <span class="etiket">005 <b>/</b> Nasıl çalışır?</span>
+      <h2>Ödemeden önce <span class="p">sitenizi görürsünüz.</span></h2>
     </div>
-    <div class="odeme">
-      <div class="okart"><div class="ik">💳</div><h3>Kredi kartı</h3><p>Shopier'in güvenli ödeme sayfasından kartla ödeyebilirsiniz.</p></div>
-      <div class="okart"><div class="ik">🏦</div><h3>Havale / EFT</h3><p>Banka hesabına havale ya da EFT ile ödeyebilirsiniz. Hesap bilgisini WhatsApp'tan iletiyoruz.</p></div>
-      <div class="okart"><div class="ik">🗓️</div><h3>Aylık ücret</h3><p>Her ay aynı gün size ödeme hatırlatması gönderiyoruz. Taahhüt yok, istediğiniz ay bırakabilirsiniz.</p></div>
+    <div class="pist gor">
+      <svg viewBox="0 0 1220 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="yol" d="M20 90 C 180 90, 220 30, 400 30 S 620 95, 810 90 S 1060 25, 1200 30"/>
+        <path class="serit-cizgi" d="M20 90 C 180 90, 220 30, 400 30 S 620 95, 810 90 S 1060 25, 1200 30"/>
+      </svg>
+      <div class="adimlar">
+        <div class="adim deri dikis gri"><span class="no">Viraj 01</span><h3>Yazın</h3><p>WhatsApp'tan işletmenizin adını yazmanız yeterli. Gerisini biz araştırırız.</p></div>
+        <div class="adim deri dikis gri"><span class="no">Viraj 02</span><h3>Ücretsiz örnek</h3><p>Birkaç gün içinde işletmenize özel örnek sitenizin linkini gönderiyoruz.</p></div>
+        <div class="adim deri dikis gri"><span class="no">Viraj 03</span><h3>Beğenirseniz yayın</h3><p>İstediğiniz değişiklikleri yapıyor, sitenizi kendi alan adınızla yayına alıyoruz.</p></div>
+        <div class="adim deri dikis"><span class="no">Bitiş</span><h3>Biz bakarız</h3><p>Fiyat, fotoğraf, menü değişikliği... Her ay bakım bizde. Siz işinize bakın.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="sss" style="padding-top:24px">
+<section id="odeme" style="padding-top:0">
   <div class="kap">
-    <div class="bas">
-      <span class="etiket">Sık sorulanlar</span>
-      <h2>Aklınıza takılanlar</h2>
+    <div class="bas gor">
+      <span class="etiket">006 <b>/</b> Ödeme</span>
+      <h2>Size en kolay gelen yolla ödeyin.</h2>
+      <p>Ödeme ancak sitenizi görüp onay verdikten sonra başlar.</p>
     </div>
-    <div class="sss">
+    <div class="odeme gor">
+      <div class="okart deri dikis gri"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></svg></div><h3>Kredi kartı</h3><p>Shopier'in güvenli ödeme sayfasından kartla ödeyebilirsiniz.</p></div>
+      <div class="okart deri dikis gri"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10 12 4l9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18"/></svg></div><h3>Havale / EFT</h3><p>Banka hesabına havale ya da EFT ile ödeyebilirsiniz. Hesap bilgisini WhatsApp'tan iletiyoruz.</p></div>
+      <div class="okart deri dikis gri"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4m8-4v4"/></svg></div><h3>Aylık ücret</h3><p>Her ay aynı gün size ödeme hatırlatması gönderiyoruz. Taahhüt yok, istediğiniz ay bırakabilirsiniz.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sss" style="padding-top:0">
+  <div class="kap sss-izgara">
+    <div class="bas gor">
+      <span class="etiket">007 <b>/</b> Sık sorulanlar</span>
+      <h2>Aklınıza takılanlar</h2>
+      <p>Başka bir sorunuz varsa WhatsApp'tan yazın.</p>
+    </div>
+    <div class="sss deri dikis gri gor">
       <details><summary>Ücretsiz örnek gerçekten ücretsiz mi?</summary><p>Evet. Örnek sitenizi hazırlıyor ve linkini gönderiyoruz. Beğenmezseniz hiçbir ödeme yapmazsınız, bir daha rahatsız da etmeyiz.</p></details>
       <details><summary>Site ne kadar sürede hazır olur?</summary><p>Örnek site genelde birkaç gün içinde hazır olur. Onay verdikten sonra yayına alma işi de birkaç gün sürer.</p></details>
       <details><summary>Aylık ücret neleri kapsıyor?</summary><p>Barındırma, güvenli bağlantı (https), yedekleme ve küçük değişiklikler: fiyat, fotoğraf, menü, oda bilgisi gibi. Bize yazmanız yeterli.</p></details>
@@ -397,21 +505,22 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<div class="son" id="iletisim">
+<div class="son deri dikis gor" id="iletisim">
+  <svg class="govde-k" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 430 C 300 420, 520 250, 800 210 S 1100 150, 1220 120" fill="none" stroke="#140A00" stroke-width="2"/><path d="M-20 470 C 340 460, 580 300, 860 260 S 1120 210, 1220 190" fill="none" stroke="#140A00" stroke-width="1"/></svg>
   <h2>Sitenizi önce görün, sonra karar verin.</h2>
   <p>İşletmenizin adını yazın, size özel örnek sitenizi ücretsiz hazırlayalım.</p>
-  <a class="btn wa" href="#iletisim">WhatsApp'tan yazın</a>
+  <a class="btn wa" href="#iletisim">WhatsApp'tan yazın →</a>
 </div>
 </main>
 
-<footer>
+<footer class="karbon">
   <div class="kap">
-    <div><b>Esnaf Sitem</b> · Adem Dastan</div>
-    <div><a class="mail" href="mailto:ademdastan73@gmail.com">ademdastan73@gmail.com</a> · <a href="hesap/">Müşteri hesabı</a> · <a href="kvkk/">KVKK</a> · <a href="https://ademdastan73-svg.github.io/mainstreet-revamp/" hreflang="en">English</a></div>
+    <div><b>Esnaf Sitem</b> &nbsp;·&nbsp; Adem Dastan</div>
+    <div><a href="mailto:ademdastan73@gmail.com">ademdastan73@gmail.com</a> · <a href="hesap/">Müşteri hesabı</a> · <a href="kvkk/">KVKK</a> · <a href="https://ademdastan73-svg.github.io/mainstreet-revamp/" hreflang="en">English</a></div>
   </div>
 </footer>
 
-<a class="btn btn-ana yuzen wa" href="#iletisim">WhatsApp'tan ücretsiz örnek iste</a>
+<a class="btn btn-ana yuzen wa" href="#iletisim">WhatsApp'tan örnek iste</a>
 
 <script>
 /* ---- Ayarlar: WhatsApp numarası (90 ile, boşluksuz). Boşsa butonlar e-postaya gider. ---- */
@@ -430,67 +539,125 @@ document.querySelectorAll(".wa").forEach(el => {
                  : "Merhaba, işletmem için ücretsiz örnek site istiyorum. İşletmemin adı: ");
 });
 
-/* ---- üst bar gölgesi ---- */
 const ust = document.getElementById("ust");
-addEventListener("scroll", () => ust.classList.toggle("golgeli", scrollY > 8), {passive:true});
+const ustAyarla = () => ust.classList.toggle("golgeli", scrollY > 8);
+addEventListener("scroll", ustAyarla, {passive:true}); ustAyarla();
 
-/* ---- önce/sonra kaydırıcı ---- */
-function osKur(el){
-  const ayarla = x => { el.style.setProperty("--x", Math.max(0, Math.min(100, x)) + "%"); };
-  const konum = e => { const r = el.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
-  let surukle = false;
-  el.addEventListener("pointerdown", e => { surukle = true; el.setPointerCapture(e.pointerId); ayarla(konum(e)); });
-  el.addEventListener("pointermove", e => { if (surukle) ayarla(konum(e)); });
-  el.addEventListener("pointerup", () => surukle = false);
-  el.addEventListener("pointercancel", () => surukle = false);
-  ayarla(50);
-}
-document.querySelectorAll(".oncesonra").forEach(osKur);
+/* telemetri ekranı */
+const tEkranIlk = () => {
+  const e = document.getElementById("tEkran"), ad = document.getElementById("tAd");
+  const liste = [["comelly","The Comelly · Alaçatı"],["cunda","Cunda Taş Otel · Ayvalık"],["beige","Beige Rooms · Urla"],["hralacati","H&R · Alaçatı"],["morisi","Morisi Konak · Alaçatı"]];
+  const resimler = liste.map(([k]) => { const i = new Image(); i.src = `vitrin/${k}-yeni.jpg`; i.alt = ""; e.appendChild(i); return i; });
+  let j = 0;
+  const goster = () => { resimler.forEach((r, x) => r.classList.toggle("gorunur", x === j)); ad.textContent = liste[j][1]; j = (j + 1) % liste.length; };
+  goster(); setInterval(goster, 3500);
+};
+tEkranIlk();
 
-/* ---- vitrin ---- */
+const gozcu = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("acik"); gozcu.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".gor").forEach(el => gozcu.observe(el));
+
+/* vitrin */
 const ORNEK = [
-  {ad:"Cunda Taş Otel", tur:"Taş otel", yer:"Cunda, Ayvalık", k:"cunda", e:"cunda-eski-tr", u:"cunda-tas-otel", n:"Google'da 4,9 puanı olan ama web sitesi olmayan bir otel. Ege mavisi, taş dokusu ve odaları öne çıkaran bir site."},
-  {ad:"Morisi Konak", tur:"Taş konak otel", yer:"Alaçatı, Çeşme", k:"morisi", u:"morisi-konak", n:"Havuzlu bahçesi ve taş konağıyla öne çıkan bir otel için sakin, fotoğraf ağırlıklı bir tasarım."},
-  {ad:"H&R Alaçatı", tur:"Butik otel", yer:"Alaçatı, Çeşme", k:"hralacati", u:"hr-alacati", n:"Taş butik otel için odaları ve konumu tek bakışta anlatan, telefondan kolayca aranabilen bir site."},
-  {ad:"The Comelly", tur:"Havuzlu butik otel", yer:"Alaçatı, Çeşme", k:"comelly", u:"the-comelly", n:"Havuzu ve kahvaltısıyla bilinen bir otel için ferah, yaz hissi veren bir tasarım."},
-  {ad:"Beige Rooms & Cafe", tur:"Otel ve kafe", yer:"Urla, İzmir", k:"beige", u:"beige-rooms", n:"Avlulu bahçesi ve kafesiyle bir mekân için sıcak, toprak tonlarında bir site."}
+  {ad:"Cunda Taş Otel", tur:"Taş otel", yer:"Cunda, Ayvalık", k:"cunda", u:"cunda-tas-otel", c:["Ege mavisi","Oda galerisi","Tek dokunuşla arama"], n:"Google'da 4,9 puanı olan ama web sitesi olmayan bir otel. Ege mavisi, taş dokusu ve odaları öne çıkaran bir site."},
+  {ad:"Morisi Konak", tur:"Taş konak otel", yer:"Alaçatı, Çeşme", k:"morisi", u:"morisi-konak", c:["Fotoğraf ağırlıklı","Havuz ve bahçe","Google puanı"], n:"Havuzlu bahçesi ve taş konağıyla öne çıkan bir otel için sakin, fotoğraf ağırlıklı bir tasarım."},
+  {ad:"H&R Alaçatı", tur:"Butik otel", yer:"Alaçatı, Çeşme", k:"hralacati", u:"hr-alacati", c:["Konum öne çıkar","Odalar","Telefonda hızlı"], n:"Taş butik otel için odaları ve konumu tek bakışta anlatan, telefondan kolayca aranabilen bir site."},
+  {ad:"The Comelly", tur:"Havuzlu butik otel", yer:"Alaçatı, Çeşme", k:"comelly", u:"the-comelly", c:["Yaz hissi","Kahvaltı","Rezervasyon fişi"], n:"Havuzu ve kahvaltısıyla bilinen bir otel için ferah, yaz hissi veren bir tasarım."},
+  {ad:"Beige Rooms & Cafe", tur:"Otel ve kafe", yer:"Urla, İzmir", k:"beige", u:"beige-rooms", c:["Toprak tonları","Kafe menüsü","Avlu"], n:"Avlulu bahçesi ve kafesiyle bir mekân için sıcak, toprak tonlarında bir site."}
 ];
 const kok = "https://ademdastan73-svg.github.io/mainstreet-revamp/onizleme/";
 const sekmeler = document.getElementById("sekmeler");
+let vAktif = 0, vZaman;
+const V_SURE = 6000;
 function goster(i){
-  const o = ORNEK[i];
-  vEski.src = `vitrin/${o.e || o.k + "-eski"}.jpg`; vEski.alt = `${o.ad} eski görünüm`;
-  vYeni.src = `vitrin/${o.k}-yeni.jpg`; vYeni.alt = `${o.ad} için hazırladığımız site`;
+  vAktif = (i + ORNEK.length) % ORNEK.length;
+  const o = ORNEK[vAktif];
+  vEkran.classList.add("degis");
+  setTimeout(() => {
+    vYeni.src = `vitrin/${o.k}-yeni.jpg`; vYeni.alt = `${o.ad} için hazırladığımız site`;
+    vYeni.onload = () => vEkran.classList.remove("degis");
+    if (vYeni.complete) vEkran.classList.remove("degis");
+  }, 220);
+  vNo.textContent = String(vAktif + 1).padStart(2, "0");
   vTur.textContent = o.tur; vAd.textContent = o.ad; vYer.textContent = o.yer; vNot.textContent = o.n;
+  vCip.innerHTML = o.c.map(x => `<span>${x}</span>`).join("");
   vLink.href = kok + o.u + "/";
-  vitrinOS.style.setProperty("--x", "50%");
-  [...sekmeler.children].forEach((b, j) => b.setAttribute("aria-selected", j === i));
+  [...sekmeler.children].forEach((b, j) => {
+    b.setAttribute("aria-selected", j === vAktif);
+    const il = b.querySelector(".ilerleme"); il.style.animation = "none"; il.offsetWidth; il.style.animation = "";
+  });
+  clearTimeout(vZaman); vZaman = setTimeout(() => goster(vAktif + 1), V_SURE);
 }
 ORNEK.forEach((o, i) => {
   const b = document.createElement("button");
   b.className = "sekme"; b.type = "button"; b.setAttribute("role", "tab");
-  b.innerHTML = `<img src="vitrin/${o.k}-yeni.jpg" alt="" loading="lazy">${o.ad}`;
+  b.style.setProperty("--sure", V_SURE + "ms");
+  b.innerHTML = `<img src="vitrin/${o.k}-yeni.jpg" alt="" loading="lazy"><span class="no">${String(i + 1).padStart(2, "0")}</span>${o.ad}<span class="ilerleme"></span>`;
   b.onclick = () => goster(i);
   sekmeler.appendChild(b);
 });
+vGeri.onclick = () => goster(vAktif - 1);
+vIleri.onclick = () => goster(vAktif + 1);
 goster(0);
 
-/* ---- karışık paket hesaplayıcı ---- */
-const tl = n => n.toLocaleString("tr-TR") + " TL";
+/* karusel */
+(() => {
+  const kutu = document.getElementById("karusel"), n = ORNEK.length;
+  let aktif = 3, zaman;
+  const slaytlar = ORNEK.map((o, i) => {
+    const d = document.createElement("div");
+    d.className = "slayt";
+    d.innerHTML = `<div class="bezel karbon"><span class="vida a"></span><span class="vida b"></span><div class="ekran"><img src="vitrin/${o.k}-yeni.jpg" alt="${o.ad} için hazırladığımız site" width="1200" height="750" ${i === 3 ? "" : 'loading="lazy"'}></div></div>`;
+    d.onclick = () => { if (i !== aktif) git(i); else window.open(kok + o.u + "/", "_blank", "noopener"); };
+    kutu.appendChild(d); return d;
+  });
+  const noktalar = ORNEK.map((o, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", o.ad); b.onclick = () => git(i); kNokta.appendChild(b); return b; });
+  function ciz(){
+    slaytlar.forEach((d, i) => {
+      let f = i - aktif; if (f > n / 2) f -= n; if (f < -n / 2) f += n;
+      const m = Math.abs(f);
+      d.style.transform = `translateX(calc(-50% + ${f * 58}%)) translateZ(${-m * 160}px) rotateY(${-f * 24}deg) scale(${1 - m * .06})`;
+      d.style.opacity = m > 1 ? 0 : (m ? .5 : 1);
+      d.style.filter = m ? "brightness(.55) saturate(.7)" : "none";
+      d.style.zIndex = 10 - m;
+      d.style.pointerEvents = m > 1 ? "none" : "auto";
+      d.classList.toggle("aktif", !f);
+    });
+    noktalar.forEach((b, i) => b.setAttribute("aria-current", i === aktif));
+    kAd.textContent = ORNEK[aktif].ad; kYer.textContent = ORNEK[aktif].yer;
+  }
+  function git(i){ aktif = (i + n) % n; ciz(); bas(); }
+  function bas(){ clearInterval(zaman); zaman = setInterval(() => { aktif = (aktif + 1) % n; ciz(); }, 4500); }
+  kGeri.onclick = () => git(aktif - 1); kIleri.onclick = () => git(aktif + 1);
+  let x0 = null;
+  kutu.addEventListener("pointerdown", e => { x0 = e.clientX; });
+  addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50){ git(aktif + (dx < 0 ? 1 : -1)); } });
+  kutu.addEventListener("mouseenter", () => clearInterval(zaman));
+  kutu.addEventListener("mouseleave", bas);
+  addEventListener("keydown", e => { if (e.key === "ArrowLeft") git(aktif - 1); if (e.key === "ArrowRight") git(aktif + 1); });
+  ciz(); bas();
+})();
+
+/* karışık paket */
+const tl = n => "$" + n.toLocaleString("en-US");
 const kutular = [...document.querySelectorAll(".secim input")];
 const butce = document.getElementById("butce"), butceGir = document.getElementById("butceGir");
+function sayac(el, hedef){
+  const bas = +(el.dataset.v || 0), t0 = performance.now(); el.dataset.v = hedef;
+  const adim = t => { const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3); el.textContent = tl(Math.round(bas + (hedef - bas) * e)); if (k < 1) requestAnimationFrame(adim); };
+  requestAnimationFrame(adim);
+}
 function hesapla(){
   const s = Object.fromEntries(kutular.map(k => [k.value, k.checked]));
   const b = Math.max(0, +butceGir.value || 0);
   let kur = 0, ay = 0; const secilen = [];
-  if (s.site){ kur += 20000; ay += 1000; secilen.push("Web sitesi"); }
-  if (s.ai){ kur += 5000; ay += 500; secilen.push("ChatGPT görünürlüğü"); }
+  if (s.site){ kur += 390; ay += 20; secilen.push("Web sitesi"); }
+  if (s.ai){ kur += 99; ay += 10; secilen.push("ChatGPT görünürlüğü"); }
   if (s.reklam){ ay += Math.round(b * .3); secilen.push(`Reklam (aylık bütçe ${tl(b)})`); }
   butce.classList.toggle("acik", s.reklam);
-  tKur.textContent = tl(kur); tAy.textContent = tl(ay);
+  sayac(tKur, kur); sayac(tAy, ay);
   tNot.textContent = s.reklam ? `Reklam bütçesi (${tl(b)}) ayrıca doğrudan Meta'ya ödenir.` : (secilen.length > 1 ? "Birden fazla paket alana kurulumda özel fiyat yapıyoruz." : "Önce ücretsiz örneğinizi görürsünüz.");
-  const btn = document.getElementById("karisikBtn");
-  waAyarla(btn, secilen.length ? `Merhaba, şu paketi istiyorum: ${secilen.join(" + ")}. İşletmemin adı: ` : "Merhaba, paketler hakkında bilgi almak istiyorum. İşletmemin adı: ");
+  waAyarla(document.getElementById("karisikBtn"), secilen.length ? `Merhaba, şu paketi istiyorum: ${secilen.join(" + ")}. İşletmemin adı: ` : "Merhaba, paketler hakkında bilgi almak istiyorum. İşletmemin adı: ");
 }
 kutular.forEach(k => k.addEventListener("change", hesapla));
 butceGir.addEventListener("input", hesapla);

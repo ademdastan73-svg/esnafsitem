@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Müşteri hesabı | Esnaf Sitem</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 24%27%3E%3Cpath d=%27M31 3.5H15.5C11 3.5 9 5.6 9 8.2S11 12 15 12h5.5c4 0 6 1.6 6 4.1S24.3 20.5 19.5 20.5H3%27 fill=%27none%27 stroke=%27%23FF8000%27 stroke-width=%274.6%27 transform=%27skewX(-14) translate(5 0)%27/%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,300..800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tema.css">
 <link rel="stylesheet" href="../panel.css">
 </head>
 <body>
 <header class="ust"><div class="kap">
-  <a class="logo" href="../">Esnaf<b>Sitem</b></a>
+  <a class="logo" href="../"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M31 3.5H15.5C11 3.5 9 5.6 9 8.2S11 12 15 12h5.5c4 0 6 1.6 6 4.1S24.3 20.5 19.5 20.5H3" fill="none" stroke="#FF8000" stroke-width="4.6" transform="skewX(-14) translate(5 0)"/><path d="M33 3.5h-3" stroke="#FFB060" stroke-width="4.6" transform="skewX(-14) translate(5 0)"/></svg>Esnaf <b>Sitem</b></a>
   <button class="btn btn-hat kucuk" id="cikis" hidden>Çıkış</button>
 </div></header>
 
@@ -73,10 +75,10 @@
       <h2>Paketim</h2>
       <p class="soluk" id="paketNot">İstediğiniz paketleri seçip onaylayın. Ödeme, sitenizi görüp onay verdikten sonra başlar.</p>
       <div class="secimler">
-        <label class="secim"><input type="checkbox" value="site"> Web sitesi <span class="f">20.000 TL + 1.000 TL/ay</span></label>
-        <label class="secim"><input type="checkbox" value="ai"> ChatGPT görünürlüğü <span class="f">5.000 TL + 500 TL/ay</span></label>
+        <label class="secim"><input type="checkbox" value="site"> Web sitesi <span class="f">$390 + $20/ay</span></label>
+        <label class="secim"><input type="checkbox" value="ai"> ChatGPT görünürlüğü <span class="f">$99 + $10/ay</span></label>
         <label class="secim"><input type="checkbox" value="reklam"> Instagram ve Facebook reklamı <span class="f">bütçenin %30'u</span></label>
-        <div class="butce" id="butce">Aylık reklam bütçesi: <input type="number" id="butceGir" min="0" step="500" inputmode="numeric"> TL</div>
+        <div class="butce" id="butce">Aylık reklam bütçesi: $ <input type="number" id="butceGir" min="0" step="10" inputmode="numeric"></div>
       </div>
       <div class="toplam2"><div><span>Kurulum</span><b id="tKur"></b></div><div><span>Her ay</span><b id="tAy"></b></div></div>
       <button class="btn btn-ana genis" id="onayla">Paketi onaylıyorum</button>
@@ -200,7 +202,7 @@ async function yukle(sessiz) {
   const s = sonrakiOdeme(k.odeme_gunu); $("dSonraki").textContent = s ? "Sonraki: " + tarih(s) : "";
   $("dAylik").textContent = k.aylik_ucret ? tl(k.aylik_ucret) : "Henüz belirlenmedi";
   kutular.forEach(x => x.checked = (k.paketler || []).includes(x.value));
-  $("butceGir").value = k.reklam_butcesi || 5000;
+  $("butceGir").value = k.reklam_butcesi || 100;
   if (!k.paketler?.length) kutular[0].checked = true;
   toplamGoster();
   $("paketNot").textContent = k.paket_onay ? `Paketinizi ${tarih(k.paket_onay)} tarihinde onayladınız. Değiştirmek isterseniz seçip tekrar onaylayın.` : "İstediğiniz paketleri seçip onaylayın. Ödeme, sitenizi görüp onay verdikten sonra başlar.";
