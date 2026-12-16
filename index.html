@@ -214,6 +214,29 @@ footer{padding:40px 0;color:var(--soluk);font-size:14.5px;box-shadow:0 -1px 0 va
 footer .kap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
 footer a:hover{color:var(--papaya)}
 footer b{color:var(--metin);font-family:Saira;font-stretch:125%;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+/* talep formu */
+.tf-arka{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .3s}
+.tf-arka.acik{opacity:1;pointer-events:auto}
+.tf{width:min(560px,100%);max-height:94vh;overflow:auto;border-radius:var(--aero);padding:44px 40px 36px;box-shadow:0 60px 120px -30px #000,inset 0 0 0 1px var(--cizgi);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.tf-arka.acik .tf{transform:none}
+.tf h3{font-size:clamp(24px,3vw,32px);text-transform:uppercase;margin:14px 0 8px}
+.tf>p{color:var(--soluk);font-size:15.5px;margin-bottom:24px}
+.tf form{display:grid;gap:16px;position:relative;z-index:1}
+.tf label{display:grid;gap:7px;font-family:Saira;font-stretch:115%;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--krom)}
+.tf .iki{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tf textarea{min-height:84px;resize:vertical}
+.tf .paket-ozet{font-family:Saira;font-stretch:115%;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--papaya);padding:12px 14px;border-radius:12px 3px 12px 3px;background:rgba(255,128,0,.08);box-shadow:inset 0 0 0 1px rgba(255,128,0,.3)}
+.tf .kvkk-not{font-size:13px;color:var(--soluk)}
+.tf .kvkk-not a{color:var(--papaya)}
+.tf .durum-msj{font-weight:600;font-size:14.5px;min-height:1px}
+.tf .durum-msj.kotu{color:var(--kirmizi)}
+.tf-kapat{position:absolute;top:18px;right:22px;z-index:2;background:none;border:0;color:var(--papaya);font-size:30px;line-height:1;cursor:pointer}
+.tf-tamam{text-align:center;padding:20px 0 6px;position:relative;z-index:1}
+.tf-tamam .tik{width:76px;height:76px;margin:0 auto 22px;border-radius:24px 5px 24px 5px;display:grid;place-items:center;background:var(--papaya);color:#140A00;box-shadow:0 20px 50px -14px rgba(255,128,0,.8)}
+.tf-tamam .tik svg{width:38px;height:38px}
+.tf-tamam h3{margin-bottom:10px}
+.tf-tamam p{color:var(--soluk);margin-bottom:26px}
+@media (max-width:600px){.tf{padding:38px 22px 28px}.tf .iki{grid-template-columns:1fr}}
 .yuzen{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none}
 
 .gor{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -290,7 +313,7 @@ footer b{color:var(--metin);font-family:Saira;font-stretch:125%;letter-spacing:.
       <div class="butonlar">
         <a class="btn btn-ana wa" href="#iletisim">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
-          WhatsApp'tan örnek iste
+          Ücretsiz örnek iste
         </a>
         <a class="btn btn-hat" href="#paketler">Paketleri gör</a>
       </div>
@@ -416,7 +439,7 @@ footer b{color:var(--metin);font-family:Saira;font-stretch:125%;letter-spacing:.
         <div class="okuma"><span>Kurulum · bir kez</span><b id="tKur">$390</b></div>
         <div class="okuma"><span>Her ay</span><b id="tAy">$20</b></div>
         <p class="not" id="tNot">Önce ücretsiz örneğinizi görürsünüz.</p>
-        <a class="btn btn-ana wa" id="karisikBtn" href="#iletisim">Bu paketi sor</a>
+        <a class="btn btn-ana wa" id="karisikBtn" href="#iletisim">Bu paketi iste</a>
       </div>
     </div>
   </div>
@@ -462,7 +485,7 @@ footer b{color:var(--metin);font-family:Saira;font-stretch:125%;letter-spacing:.
         <path class="serit-cizgi" d="M20 90 C 180 90, 220 30, 400 30 S 620 95, 810 90 S 1060 25, 1200 30"/>
       </svg>
       <div class="adimlar">
-        <div class="adim deri dikis gri"><span class="no">Viraj 01</span><h3>Yazın</h3><p>WhatsApp'tan işletmenizin adını yazmanız yeterli. Gerisini biz araştırırız.</p></div>
+        <div class="adim deri dikis gri"><span class="no">Viraj 01</span><h3>Yazın</h3><p>Formu doldurmanız yeterli: işletmenin adı ve telefonunuz. Gerisini biz araştırırız.</p></div>
         <div class="adim deri dikis gri"><span class="no">Viraj 02</span><h3>Ücretsiz örnek</h3><p>Birkaç gün içinde işletmenize özel örnek sitenizin linkini gönderiyoruz.</p></div>
         <div class="adim deri dikis gri"><span class="no">Viraj 03</span><h3>Beğenirseniz yayın</h3><p>İstediğiniz değişiklikleri yapıyor, sitenizi kendi alan adınızla yayına alıyoruz.</p></div>
         <div class="adim deri dikis"><span class="no">Bitiş</span><h3>Biz bakarız</h3><p>Fiyat, fotoğraf, menü değişikliği... Her ay bakım bizde. Siz işinize bakın.</p></div>
@@ -491,7 +514,7 @@ footer b{color:var(--metin);font-family:Saira;font-stretch:125%;letter-spacing:.
     <div class="bas gor">
       <span class="etiket">007 <b>/</b> Sık sorulanlar</span>
       <h2>Aklınıza takılanlar</h2>
-      <p>Başka bir sorunuz varsa WhatsApp'tan yazın.</p>
+      <p>Başka bir sorunuz varsa formdan yazın, size dönelim.</p>
     </div>
     <div class="sss deri dikis gri gor">
       <details><summary>Ücretsiz örnek gerçekten ücretsiz mi?</summary><p>Evet. Örnek sitenizi hazırlıyor ve linkini gönderiyoruz. Beğenmezseniz hiçbir ödeme yapmazsınız, bir daha rahatsız da etmeyiz.</p></details>
@@ -509,7 +532,7 @@ footer b{color:var(--metin);font-family:Saira;font-stretch:125%;letter-spacing:.
   <svg class="govde-k" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 430 C 300 420, 520 250, 800 210 S 1100 150, 1220 120" fill="none" stroke="#140A00" stroke-width="2"/><path d="M-20 470 C 340 460, 580 300, 860 260 S 1120 210, 1220 190" fill="none" stroke="#140A00" stroke-width="1"/></svg>
   <h2>Sitenizi önce görün, sonra karar verin.</h2>
   <p>İşletmenizin adını yazın, size özel örnek sitenizi ücretsiz hazırlayalım.</p>
-  <a class="btn wa" href="#iletisim">WhatsApp'tan yazın →</a>
+  <a class="btn wa" href="#iletisim">Ücretsiz örnek iste →</a>
 </div>
 </main>
 
@@ -520,23 +543,78 @@ footer b{color:var(--metin);font-family:Saira;font-stretch:125%;letter-spacing:.
   </div>
 </footer>
 
-<a class="btn btn-ana yuzen wa" href="#iletisim">WhatsApp'tan örnek iste</a>
+<div class="tf-arka" id="tfArka" aria-hidden="true">
+  <div class="tf deri dikis" role="dialog" aria-modal="true" aria-labelledby="tfBaslik">
+    <button class="tf-kapat" type="button" id="tfKapat" aria-label="Kapat">×</button>
+    <div id="tfIcerik">
+      <span class="etiket">Ücretsiz örnek site</span>
+      <h3 id="tfBaslik">Sitenizi önce görün</h3>
+      <p>Bilgilerinizi bırakın, işletmenize özel örnek sitenizi hazırlayıp linkini size gönderelim. Ücret yok, yükümlülük yok.</p>
+      <form id="tfForm" novalidate>
+        <div class="paket-ozet" id="tfPaket" hidden></div>
+        <label>İşletmenin adı<input name="isletme" required minlength="2" maxlength="120" autocomplete="organization" placeholder="Örn. Deniz Otel"></label>
+        <div class="iki">
+          <label>Adınız<input name="ad" maxlength="80" autocomplete="name"></label>
+          <label>Şehir / ilçe<input name="sehir" maxlength="80" autocomplete="address-level2" placeholder="Örn. Alaçatı"></label>
+        </div>
+        <label>Telefon (WhatsApp)<input name="telefon" required type="tel" inputmode="tel" minlength="7" maxlength="25" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+        <label>Eklemek istedikleriniz<textarea name="mesaj" maxlength="1000" placeholder="Varsa web siteniz ya da Instagram hesabınız"></textarea></label>
+        <p class="kvkk-not">Gönder'e basarak bilgilerinizin size dönüş yapmak için işlenmesini kabul edersiniz. <a href="kvkk/" target="_blank">Aydınlatma metni</a></p>
+        <button class="btn btn-ana" type="submit" id="tfGonder">Örneğimi iste</button>
+        <p class="durum-msj" id="tfMesaj" role="status"></p>
+      </form>
+    </div>
+    <div class="tf-tamam" id="tfTamam" hidden>
+      <div class="tik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <h3>Talebiniz bize ulaştı</h3>
+      <p>En kısa sürede WhatsApp'tan size dönüş yapacağız.</p>
+      <button class="btn btn-hat" type="button" id="tfTamamKapat">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<a class="btn btn-ana yuzen wa" href="#iletisim">Ücretsiz örnek iste</a>
 
 <script>
-/* ---- Ayarlar: WhatsApp numarası (90 ile, boşluksuz). Boşsa butonlar e-postaya gider. ---- */
-const WA = "";
-const MAIL = "ademdastan73@gmail.com";
-
-function iletisimLinki(metin){
-  return WA ? "https://wa.me/" + WA + "?text=" + encodeURIComponent(metin)
-            : "mailto:" + MAIL + "?subject=" + encodeURIComponent("Ücretsiz örnek site") + "&body=" + encodeURIComponent(metin);
+/* ---- Talep formu (Supabase) ---- */
+const SB_URL = "https://rswmioobyzhbxsalscmd.supabase.co";
+const SB_KEY = "sb_publishable_Ulr04WRD8_dZkNsc0nClyg_0VoaLbKw";
+let tfPaketMetni = "";
+function formAc(paket){
+  tfPaketMetni = paket || "";
+  tfPaket.hidden = !tfPaketMetni; tfPaket.textContent = tfPaketMetni ? "Seçilen: " + tfPaketMetni : "";
+  tfIcerik.hidden = false; tfTamam.hidden = true; tfMesaj.textContent = ""; tfMesaj.className = "durum-msj";
+  tfArka.classList.add("acik"); tfArka.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => tfForm.isletme.focus(), 250);
 }
-function waAyarla(el, metin){ el.href = iletisimLinki(metin); if (WA) { el.target = "_blank"; el.rel = "noopener"; } }
-document.querySelectorAll(".wa").forEach(el => {
-  if (el.id === "karisikBtn") return;
-  const p = el.dataset.paket;
-  waAyarla(el, p ? `Merhaba, "${p}" paketi hakkında bilgi almak istiyorum. İşletmemin adı: `
-                 : "Merhaba, işletmem için ücretsiz örnek site istiyorum. İşletmemin adı: ");
+function formKapat(){ tfArka.classList.remove("acik"); tfArka.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+tfKapat.onclick = formKapat; tfTamamKapat.onclick = formKapat;
+tfArka.addEventListener("click", e => { if (e.target === tfArka) formKapat(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && tfArka.classList.contains("acik")) formKapat(); });
+document.querySelectorAll(".wa").forEach(el => el.addEventListener("click", e => {
+  e.preventDefault();
+  formAc(el.id === "karisikBtn" ? el.dataset.secim : el.dataset.paket);
+}));
+tfForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = tfForm, v = k => f[k].value.trim();
+  if (v("isletme").length < 2){ tfMesaj.className = "durum-msj kotu"; tfMesaj.textContent = "Lütfen işletmenin adını yazın."; f.isletme.focus(); return; }
+  if (v("telefon").replace(/\D/g, "").length < 7){ tfMesaj.className = "durum-msj kotu"; tfMesaj.textContent = "Lütfen geçerli bir telefon numarası yazın."; f.telefon.focus(); return; }
+  tfGonder.disabled = true; tfGonder.textContent = "Gönderiliyor…"; tfMesaj.textContent = "";
+  try {
+    const yanit = await fetch(SB_URL + "/rest/v1/talepler", {
+      method: "POST",
+      headers: { apikey: SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ isletme: v("isletme"), ad: v("ad") || null, sehir: v("sehir") || null, telefon: v("telefon"), mesaj: v("mesaj") || null, paket: tfPaketMetni || null })
+    });
+    if (!yanit.ok) throw new Error(yanit.status);
+    f.reset(); tfIcerik.hidden = true; tfTamam.hidden = false;
+  } catch (hata) {
+    tfMesaj.className = "durum-msj kotu"; tfMesaj.textContent = "Gönderilemedi, lütfen biraz sonra tekrar deneyin.";
+  } finally {
+    tfGonder.disabled = false; tfGonder.textContent = "Örneğimi iste";
+  }
 });
 
 const ust = document.getElementById("ust");
@@ -657,7 +735,7 @@ function hesapla(){
   butce.classList.toggle("acik", s.reklam);
   sayac(tKur, kur); sayac(tAy, ay);
   tNot.textContent = s.reklam ? `Reklam bütçesi (${tl(b)}) ayrıca doğrudan Meta'ya ödenir.` : (secilen.length > 1 ? "Birden fazla paket alana kurulumda özel fiyat yapıyoruz." : "Önce ücretsiz örneğinizi görürsünüz.");
-  waAyarla(document.getElementById("karisikBtn"), secilen.length ? `Merhaba, şu paketi istiyorum: ${secilen.join(" + ")}. İşletmemin adı: ` : "Merhaba, paketler hakkında bilgi almak istiyorum. İşletmemin adı: ");
+  document.getElementById("karisikBtn").dataset.secim = secilen.join(" + ");
 }
 kutular.forEach(k => k.addEventListener("change", hesapla));
 butceGir.addEventListener("input", hesapla);
