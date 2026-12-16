@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Müşteri hesabı | Esnaf Sitem</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../panel.css">
+</head>
+<body>
+<header class="ust"><div class="kap">
+  <a class="logo" href="../">Esnaf<b>Sitem</b></a>
+  <button class="btn btn-hat kucuk" id="cikis" hidden>Çıkış</button>
+</div></header>
+
+<main class="kap dar">
+  <!-- Giriş / kayıt -->
+  <section id="girisAlan" hidden>
+    <h1>Müşteri hesabı</h1>
+    <p class="soluk">Paketinizi onaylamak, sitenizin durumunu ve ödeme gününüzü görmek için hesabınıza girin.</p>
+    <div class="sekmeler2" role="tablist">
+      <button class="sk" data-s="kayit" aria-selected="true">Hesap aç</button>
+      <button class="sk" data-s="giris" aria-selected="false">Giriş yap</button>
+    </div>
+
+    <form id="kayitForm" class="kart form">
+      <label>Ad soyad<input name="ad_soyad" required autocomplete="name"></label>
+      <label>İşletmenin adı<input name="isletme" required autocomplete="organization"></label>
+      <div class="iki">
+        <label>Şehir / ilçe<input name="sehir" required autocomplete="address-level2"></label>
+        <label>Cep telefonu<input name="telefon" required type="tel" inputmode="tel" placeholder="05xx xxx xx xx" autocomplete="tel"></label>
+      </div>
+      <label>E-posta<input name="email" required type="email" autocomplete="email"></label>
+      <label>Şifre belirleyin<input name="sifre" required type="password" minlength="8" autocomplete="new-password"><small>En az 8 karakter</small></label>
+      <label class="onay"><input type="checkbox" name="kvkk" required> <span><a href="../kvkk/" target="_blank">Kişisel verilerin işlenmesine ilişkin aydınlatma metnini</a> okudum, bilgilerimin hizmet için işlenmesini kabul ediyorum.</span></label>
+      <button class="btn btn-ana genis" type="submit">Hesabımı aç</button>
+      <p class="mesaj" role="status"></p>
+    </form>
+
+    <form id="girisForm" class="kart form" hidden>
+      <label>E-posta<input name="email" required type="email" autocomplete="email"></label>
+      <label>Şifre<input name="sifre" required type="password" autocomplete="current-password"></label>
+      <button class="btn btn-ana genis" type="submit">Giriş yap</button>
+      <button class="baglanti" type="button" id="unuttum">Şifremi unuttum</button>
+      <p class="mesaj" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Yeni şifre -->
+  <section id="sifreAlan" hidden>
+    <h1>Yeni şifre</h1>
+    <form id="sifreForm" class="kart form">
+      <label>Yeni şifre<input name="sifre" required type="password" minlength="8" autocomplete="new-password"></label>
+      <button class="btn btn-ana genis" type="submit">Şifreyi kaydet</button>
+      <p class="mesaj" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <section id="panel" hidden>
+    <p class="etiket">Hesabım</p>
+    <h1 id="merhaba"></h1>
+    <div class="durumlar">
+      <div class="kart durum"><span>Siteniz</span><b id="dSite"></b><a id="dSiteLink" target="_blank" rel="noopener" hidden>Siteyi aç ↗</a></div>
+      <div class="kart durum"><span>Aylık ödeme günü</span><b id="dGun"></b><small id="dSonraki"></small></div>
+      <div class="kart durum"><span>Aylık ücret</span><b id="dAylik"></b></div>
+    </div>
+
+    <div class="kart">
+      <h2>Paketim</h2>
+      <p class="soluk" id="paketNot">İstediğiniz paketleri seçip onaylayın. Ödeme, sitenizi görüp onay verdikten sonra başlar.</p>
+      <div class="secimler">
+        <label class="secim"><input type="checkbox" value="site"> Web sitesi <span class="f">20.000 TL + 1.000 TL/ay</span></label>
+        <label class="secim"><input type="checkbox" value="ai"> ChatGPT görünürlüğü <span class="f">5.000 TL + 500 TL/ay</span></label>
+        <label class="secim"><input type="checkbox" value="reklam"> Instagram ve Facebook reklamı <span class="f">bütçenin %30'u</span></label>
+        <div class="butce" id="butce">Aylık reklam bütçesi: <input type="number" id="butceGir" min="0" step="500" inputmode="numeric"> TL</div>
+      </div>
+      <div class="toplam2"><div><span>Kurulum</span><b id="tKur"></b></div><div><span>Her ay</span><b id="tAy"></b></div></div>
+      <button class="btn btn-ana genis" id="onayla">Paketi onaylıyorum</button>
+      <p class="mesaj" id="paketMesaj" role="status"></p>
+    </div>
+
+    <div class="kart">
+      <h2>Ödemelerim</h2>
+      <div id="odemeler"></div>
+    </div>
+
+    <div class="kart">
+      <h2>Bilgilerim</h2>
+      <dl class="bilgi" id="bilgi"></dl>
+    </div>
+  </section>
+
+  <p id="yukleniyor" class="soluk">Yükleniyor…</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+import { SB_URL, SB_KEY, SITE_DURUM, tl, tarih, esc, hesapla, sonrakiOdeme } from "../ortak.js";
+const sb = supabase.createClient(SB_URL, SB_KEY);
+const $ = id => document.getElementById(id);
+const goster = id => { for (const s of ["girisAlan", "sifreAlan", "panel", "yukleniyor"]) $(s).hidden = s !== id; };
+const mesaj = (form, t, iyi) => { const p = form.querySelector(".mesaj"); p.textContent = t; p.className = "mesaj " + (iyi ? "iyi" : "kotu"); };
+const HATA = {
+  "Invalid login credentials": "E-posta ya da şifre yanlış.",
+  "Email not confirmed": "E-postanızı henüz onaylamadınız. Gelen kutunuzdaki onay linkine tıklayın.",
+  "User already registered": "Bu e-postayla zaten bir hesap var. Giriş yapın.",
+};
+const hata = e => HATA[e?.message] || (e?.message?.includes("rate limit") ? "Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin." : "Bir sorun oldu: " + (e?.message || "bilinmeyen hata"));
+
+/* sekmeler */
+document.querySelectorAll(".sk").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".sk").forEach(x => x.setAttribute("aria-selected", x === b));
+  $("kayitForm").hidden = b.dataset.s !== "kayit"; $("girisForm").hidden = b.dataset.s !== "giris";
+});
+
+/* kayıt */
+$("kayitForm").onsubmit = async e => {
+  e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f));
+  const btn = f.querySelector("button[type=submit]"); btn.disabled = true;
+  const profil = { ad_soyad: v.ad_soyad.trim(), isletme: v.isletme.trim(), sehir: v.sehir.trim(), telefon: v.telefon.trim(), kvkk_onay: new Date().toISOString() };
+  const { data, error } = await sb.auth.signUp({ email: v.email.trim(), password: v.sifre, options: { data: profil, emailRedirectTo: location.origin + location.pathname } });
+  btn.disabled = false;
+  if (error) return mesaj(f, hata(error));
+  if (data.session) return yukle();
+  mesaj(f, "Hesabınız açıldı. E-postanıza bir onay linki gönderdik. Linke tıkladıktan sonra buradan giriş yapabilirsiniz.", true);
+  f.reset();
+};
+
+/* giriş */
+$("girisForm").onsubmit = async e => {
+  e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f));
+  const { error } = await sb.auth.signInWithPassword({ email: v.email.trim(), password: v.sifre });
+  if (error) return mesaj(f, hata(error));
+  yukle();
+};
+$("unuttum").onclick = async () => {
+  const f = $("girisForm"), email = f.email.value.trim();
+  if (!email) return mesaj(f, "Önce e-posta adresinizi yazın.");
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  mesaj(f, error ? hata(error) : "Şifre yenileme linkini e-postanıza gönderdik.", !error);
+};
+$("sifreForm").onsubmit = async e => {
+  e.preventDefault(); const f = e.target;
+  const { error } = await sb.auth.updateUser({ password: f.sifre.value });
+  if (error) return mesaj(f, hata(error));
+  history.replaceState(null, "", location.pathname); yukle();
+};
+$("cikis").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+/* panel */
+let kayit = null;
+const kutular = [...document.querySelectorAll(".secim input")];
+function toplamGoster() {
+  const p = kutular.filter(k => k.checked).map(k => k.value), b = +$("butceGir").value || 0;
+  $("butce").classList.toggle("acik", p.includes("reklam"));
+  const t = hesapla(p, b); $("tKur").textContent = tl(t.kur); $("tAy").textContent = tl(t.ay);
+}
+kutular.forEach(k => k.onchange = toplamGoster); $("butceGir").oninput = toplamGoster;
+
+$("onayla").onclick = async () => {
+  const p = kutular.filter(k => k.checked).map(k => k.value);
+  const m = $("paketMesaj");
+  if (!p.length) { m.textContent = "En az bir paket seçin."; m.className = "mesaj kotu"; return; }
+  const b = p.includes("reklam") ? (+$("butceGir").value || 0) : null;
+  const { data: { user } } = await sb.auth.getUser();
+  const { error } = await sb.from("musteriler").update({ paketler: p, reklam_butcesi: b, paket_onay: new Date().toISOString() }).eq("id", user.id);
+  if (error) { m.textContent = hata(error); m.className = "mesaj kotu"; return; }
+  m.textContent = "Paketiniz onaylandı. En kısa sürede sizinle iletişime geçeceğiz."; m.className = "mesaj iyi";
+  yukle(true);
+};
+
+async function kayitGetir(user) {
+  let { data, error } = await sb.from("musteriler").select("*").eq("id", user.id).maybeSingle();
+  if (error) throw error;
+  if (!data) {
+    const md = user.user_metadata || {};
+    const yeni = { id: user.id, email: user.email, ad_soyad: md.ad_soyad || "", isletme: md.isletme || "", sehir: md.sehir || "", telefon: md.telefon || "", kvkk_onay: md.kvkk_onay || new Date().toISOString() };
+    const r = await sb.from("musteriler").insert(yeni).select().single();
+    if (r.error) throw r.error; data = r.data;
+  }
+  return data;
+}
+
+async function yukle(sessiz) {
+  if (!sessiz) goster("yukleniyor");
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { goster("girisAlan"); $("cikis").hidden = true; return; }
+  $("cikis").hidden = false;
+  try { kayit = await kayitGetir(session.user); }
+  catch (e) { goster("girisAlan"); mesaj($("girisForm"), hata(e)); return; }
+  const k = kayit;
+  $("merhaba").textContent = `Merhaba, ${k.ad_soyad.split(" ")[0] || ""}`;
+  $("dSite").textContent = SITE_DURUM[k.site_durumu] || "—";
+  $("dSiteLink").hidden = !k.site_url; if (k.site_url) $("dSiteLink").href = k.site_url;
+  $("dGun").textContent = k.odeme_gunu ? `Her ayın ${k.odeme_gunu}'i` : "Henüz belirlenmedi";
+  const s = sonrakiOdeme(k.odeme_gunu); $("dSonraki").textContent = s ? "Sonraki: " + tarih(s) : "";
+  $("dAylik").textContent = k.aylik_ucret ? tl(k.aylik_ucret) : "Henüz belirlenmedi";
+  kutular.forEach(x => x.checked = (k.paketler || []).includes(x.value));
+  $("butceGir").value = k.reklam_butcesi || 5000;
+  if (!k.paketler?.length) kutular[0].checked = true;
+  toplamGoster();
+  $("paketNot").textContent = k.paket_onay ? `Paketinizi ${tarih(k.paket_onay)} tarihinde onayladınız. Değiştirmek isterseniz seçip tekrar onaylayın.` : "İstediğiniz paketleri seçip onaylayın. Ödeme, sitenizi görüp onay verdikten sonra başlar.";
+  $("onayla").textContent = k.paket_onay ? "Değişikliği onaylıyorum" : "Paketi onaylıyorum";
+  $("bilgi").innerHTML = [["İşletme", k.isletme], ["Şehir", k.sehir], ["Telefon", k.telefon], ["E-posta", k.email], ["Hesap açılışı", tarih(k.hesap_acilis)]].map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
+  const { data: od } = await sb.from("odemeler").select("*").eq("musteri_id", k.id).order("tarih", { ascending: false });
+  $("odemeler").innerHTML = od?.length
+    ? `<table class="tablo"><thead><tr><th>Tarih</th><th>Dönem</th><th>Tutar</th><th>Yöntem</th></tr></thead><tbody>${od.map(o => `<tr><td>${tarih(o.tarih)}</td><td>${esc(o.donem || "")}</td><td>${tl(o.tutar)}</td><td>${esc(o.yontem || "")}</td></tr>`).join("")}</tbody></table>`
+    : `<p class="soluk">Henüz ödeme kaydı yok.</p>`;
+  goster("panel");
+}
+
+sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY") goster("sifreAlan"); });
+if (!location.hash.includes("type=recovery")) yukle();
+</script>
+</body>
+</html>

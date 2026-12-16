@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yönetim | Esnaf Sitem</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../panel.css">
+<style>
+.ozet{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ozet .kart{margin:0;padding:18px}
+.ozet span{font-size:13px;color:var(--soluk);font-weight:600}
+.ozet b{display:block;font-family:"Bricolage Grotesque";font-size:28px;margin-top:2px}
+.ozet .uyari b{color:var(--kirmizi)}
+.arac{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 4px}
+.arac input{max-width:280px}
+.filtre{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--cizgi);background:var(--beyaz);padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--soluk)}
+.filtre[aria-pressed=true]{border-color:var(--murekkep);color:var(--murekkep);background:#fff}
+.tablo-kap{overflow-x:auto;background:var(--beyaz);border:1px solid var(--cizgi);border-radius:18px;margin-top:14px}
+.tablo tbody tr{cursor:pointer}
+.tablo tbody tr:hover{background:#F6F2EA}
+.rozet{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--kagit2);white-space:nowrap}
+.r-yeni{background:#FCEFD6;color:#8A5A10}.r-aktif{background:#DDEDE3;color:var(--yesil2)}.r-eski{background:#E7E4DD;color:#555}.r-iptal{background:#F5DEDA;color:var(--kirmizi)}
+.r-yayinda{background:#DDEDE3;color:var(--yesil2)}.r-yapilmadi{background:#F5DEDA;color:var(--kirmizi)}
+.r-odendi{background:#DDEDE3;color:var(--yesil2)}.r-bekliyor{background:#FCEFD6;color:#8A5A10}.r-gecikti{background:#F5DEDA;color:var(--kirmizi)}
+.alt{font-size:13px;color:var(--soluk)}
+dialog{border:0;border-radius:22px;padding:0;width:min(720px,94vw);max-height:92vh;background:var(--kagit);color:var(--murekkep);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(23,32,27,.5)}
+.dl-ic{padding:26px;overflow:auto;max-height:92vh}
+.dl-bas{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.kapat{background:none;border:0;font-size:28px;cursor:pointer;line-height:1;color:var(--soluk)}
+.izgara{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label.tam{grid-column:1/-1}
+@media (max-width:900px){.ozet{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.izgara{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="ust"><div class="kap">
+  <a class="logo" href="../">Esnaf<b>Sitem</b> · Yönetim</a>
+  <button class="btn btn-hat kucuk" id="cikis" hidden>Çıkış</button>
+</div></header>
+
+<main class="kap">
+  <section id="girisAlan" class="dar" hidden style="margin:0 auto">
+    <h1>Yönetim girişi</h1>
+    <form id="girisForm" class="kart form">
+      <label>E-posta<input name="email" required type="email" autocomplete="email"></label>
+      <label>Şifre<input name="sifre" required type="password" autocomplete="current-password"></label>
+      <button class="btn btn-ana genis" type="submit">Giriş yap</button>
+      <p class="mesaj" role="status"></p>
+    </form>
+  </section>
+
+  <section id="yetkisiz" class="dar" hidden style="margin:0 auto">
+    <h1>Bu sayfa sadece yönetici içindir</h1>
+    <p class="soluk">Hesabınızın yönetici yetkisi yok.</p>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="ozet">
+      <div class="kart"><span>Toplam müşteri</span><b id="oToplam">0</b></div>
+      <div class="kart"><span>Aktif (ödeyen)</span><b id="oAktif">0</b></div>
+      <div class="kart"><span>Aylık düzenli gelir</span><b id="oGelir">0 TL</b></div>
+      <div class="kart"><span>Site bekleyen</span><b id="oSite">0</b></div>
+      <div class="kart uyari"><span>Bu ay ödemesi gecikmiş</span><b id="oGecik">0</b></div>
+    </div>
+
+    <div class="arac">
+      <input type="search" id="ara" placeholder="İsim, işletme, şehir, telefon ara…">
+      <button class="filtre" data-f="hepsi" aria-pressed="true">Hepsi</button>
+      <button class="filtre" data-f="yeni" aria-pressed="false">Yeni</button>
+      <button class="filtre" data-f="aktif" aria-pressed="false">Aktif</button>
+      <button class="filtre" data-f="eski" aria-pressed="false">Eski</button>
+      <button class="filtre" data-f="sitesiz" aria-pressed="false">Sitesi yapılmadı</button>
+      <button class="filtre" data-f="gecikti" aria-pressed="false">Ödemesi gecikti</button>
+      <button class="btn btn-hat kucuk" id="csv" style="margin-left:auto">Excel'e aktar (CSV)</button>
+    </div>
+
+    <div class="tablo-kap">
+      <table class="tablo">
+        <thead><tr><th>Müşteri</th><th>Tip</th><th>Paket</th><th>Site</th><th>Hesap açılış</th><th>Satış</th><th>Ödeme günü</th><th>Bu ay</th><th>Aylık</th></tr></thead>
+        <tbody id="liste"></tbody>
+      </table>
+    </div>
+    <p class="alt" id="sayi" style="margin-top:10px"></p>
+  </section>
+  <p id="yukleniyor" class="soluk">Yükleniyor…</p>
+</main>
+
+<dialog id="dl"><div class="dl-ic">
+  <div class="dl-bas"><div><p class="etiket" id="dlTip"></p><h2 id="dlAd" style="font-size:26px;margin:4px 0"></h2><p class="soluk" id="dlAlt"></p></div><button class="kapat" id="dlKapat" aria-label="Kapat">×</button></div>
+
+  <div class="kart"><h2>İletişim ve paket</h2><dl class="bilgi" id="dlBilgi"></dl></div>
+
+  <form id="dlForm" class="kart form">
+    <h2>Takip</h2>
+    <div class="izgara">
+      <label>Müşteri tipi<select name="musteri_tipi"><option value="yeni">Yeni</option><option value="aktif">Aktif</option><option value="eski">Eski</option><option value="iptal">İptal</option></select></label>
+      <label>Site durumu<select name="site_durumu"><option value="yapilmadi">Yapılmadı</option><option value="hazirlaniyor">Hazırlanıyor</option><option value="onay_bekliyor">Müşteri onayı bekliyor</option><option value="yayinda">Yayında</option></select></label>
+      <label>Satış tarihi<input type="date" name="satis_tarihi"></label>
+      <label>Aylık ödeme günü<input type="number" name="odeme_gunu" min="1" max="31" placeholder="1-31"></label>
+      <label>Kurulum ücreti (TL)<input type="number" name="kurulum_ucreti" min="0" step="100"></label>
+      <label>Aylık ücret (TL)<input type="number" name="aylik_ucret" min="0" step="50"></label>
+      <label class="tam">Site adresi<input type="url" name="site_url" placeholder="https://"></label>
+      <label class="tam">Notlar<textarea name="notlar" rows="3"></textarea></label>
+    </div>
+    <button class="btn btn-ana" type="submit">Kaydet</button>
+    <p class="mesaj" role="status"></p>
+  </form>
+
+  <div class="kart">
+    <h2>Ödemeler</h2>
+    <form id="odForm" class="form">
+      <div class="izgara">
+        <label>Tarih<input type="date" name="tarih" required></label>
+        <label>Tutar (TL)<input type="number" name="tutar" min="1" required></label>
+        <label>Dönem<input name="donem" placeholder="2027-01 ya da kurulum" required></label>
+        <label>Yöntem<select name="yontem"><option value="havale">Havale</option><option value="shopier">Shopier</option><option value="nakit">Nakit</option></select></label>
+      </div>
+      <button class="btn btn-hat kucuk" type="submit" style="justify-self:start">Ödeme ekle</button>
+      <p class="mesaj" role="status"></p>
+    </form>
+    <div id="dlOdemeler" style="margin-top:14px"></div>
+  </div>
+</div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+import { SB_URL, SB_KEY, PAKET, SITE_DURUM, TIP, tl, tarih, esc, hesapla, sonrakiOdeme, donemBu } from "../ortak.js";
+const sb = supabase.createClient(SB_URL, SB_KEY);
+const $ = id => document.getElementById(id);
+const goster = id => { for (const s of ["girisAlan", "yetkisiz", "panel", "yukleniyor"]) $(s).hidden = s !== id; };
+const bugun = () => new Date().toISOString().slice(0, 10);
+
+let musteriler = [], odemeler = [], filtre = "hepsi", secili = null;
+
+$("girisForm").onsubmit = async e => {
+  e.preventDefault(); const f = e.target;
+  const { error } = await sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.sifre.value });
+  if (error) { const p = f.querySelector(".mesaj"); p.textContent = error.message === "Invalid login credentials" ? "E-posta ya da şifre yanlış." : error.message; p.className = "mesaj kotu"; return; }
+  basla();
+};
+$("cikis").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+/* bu ayın ödeme durumu */
+function buAy(m) {
+  if (m.musteri_tipi !== "aktif" || !m.odeme_gunu) return null;
+  const d = donemBu();
+  if (odemeler.some(o => o.musteri_id === m.id && o.donem === d)) return "odendi";
+  const gun = Math.min(m.odeme_gunu, new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate());
+  return new Date().getDate() > gun ? "gecikti" : "bekliyor";
+}
+const BUAY = { odendi: "Ödedi", bekliyor: "Bekliyor", gecikti: "Gecikti" };
+const paketYazi = m => (m.paketler || []).map(p => PAKET[p]?.ad.split(" ")[0]).join(" + ") || "—";
+
+function ciz() {
+  const q = $("ara").value.trim().toLocaleLowerCase("tr");
+  const l = musteriler.filter(m => {
+    if (filtre === "sitesiz" && (m.site_durumu === "yayinda" || !(m.paketler || []).includes("site"))) return false;
+    if (filtre === "gecikti" && buAy(m) !== "gecikti") return false;
+    if (["yeni", "aktif", "eski"].includes(filtre) && m.musteri_tipi !== filtre) return false;
+    return !q || [m.ad_soyad, m.isletme, m.sehir, m.telefon, m.email].join(" ").toLocaleLowerCase("tr").includes(q);
+  });
+  $("liste").innerHTML = l.map(m => {
+    const b = buAy(m);
+    return `<tr data-id="${m.id}">
+      <td><b>${esc(m.isletme)}</b><div class="alt">${esc(m.ad_soyad)} · ${esc(m.sehir || "")}</div></td>
+      <td><span class="rozet r-${m.musteri_tipi}">${TIP[m.musteri_tipi]}</span></td>
+      <td>${esc(paketYazi(m))}${m.paket_onay ? "" : '<div class="alt">onaylanmadı</div>'}</td>
+      <td><span class="rozet r-${m.site_durumu}">${SITE_DURUM[m.site_durumu]}</span></td>
+      <td>${tarih(m.hesap_acilis)}</td>
+      <td>${tarih(m.satis_tarihi)}</td>
+      <td>${m.odeme_gunu ? "Her ayın " + m.odeme_gunu + "'i" : "—"}</td>
+      <td>${b ? `<span class="rozet r-${b}">${BUAY[b]}</span>` : "—"}</td>
+      <td>${tl(m.aylik_ucret)}</td></tr>`;
+  }).join("") || `<tr><td colspan="9" class="soluk" style="padding:28px">Kayıt yok.</td></tr>`;
+  $("sayi").textContent = `${l.length} müşteri gösteriliyor`;
+  const aktif = musteriler.filter(m => m.musteri_tipi === "aktif");
+  $("oToplam").textContent = musteriler.length;
+  $("oAktif").textContent = aktif.length;
+  $("oGelir").textContent = tl(aktif.reduce((t, m) => t + (m.aylik_ucret || 0), 0));
+  $("oSite").textContent = musteriler.filter(m => (m.paketler || []).includes("site") && m.site_durumu !== "yayinda" && m.musteri_tipi !== "iptal").length;
+  $("oGecik").textContent = musteriler.filter(m => buAy(m) === "gecikti").length;
+}
+
+$("ara").oninput = ciz;
+document.querySelectorAll(".filtre").forEach(b => b.onclick = () => {
+  filtre = b.dataset.f; document.querySelectorAll(".filtre").forEach(x => x.setAttribute("aria-pressed", x === b)); ciz();
+});
+$("liste").onclick = e => { const tr = e.target.closest("tr[data-id]"); if (tr) ac(tr.dataset.id); };
+
+/* müşteri kartı */
+function ac(id) {
+  const m = musteriler.find(x => x.id === id); if (!m) return; secili = m;
+  $("dlTip").textContent = TIP[m.musteri_tipi] + " müşteri";
+  $("dlAd").textContent = m.isletme; $("dlAlt").textContent = `${m.ad_soyad} · ${m.sehir || ""}`;
+  const t = hesapla(m.paketler, m.reklam_butcesi);
+  const wa = (m.telefon || "").replace(/\D/g, "").replace(/^0/, "90");
+  $("dlBilgi").innerHTML = [
+    ["Telefon", `${esc(m.telefon)} · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`],
+    ["E-posta", `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>`],
+    ["Hesap açılış", tarih(m.hesap_acilis)],
+    ["Paket", esc(paketYazi(m)) + (m.reklam_butcesi ? ` (reklam bütçesi ${tl(m.reklam_butcesi)})` : "")],
+    ["Paket onayı", m.paket_onay ? tarih(m.paket_onay) : "Henüz onaylamadı"],
+    ["Liste fiyatı", `${tl(t.kur)} kurulum + ${tl(t.ay)}/ay`],
+    ["KVKK onayı", tarih(m.kvkk_onay)],
+  ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+  const f = $("dlForm");
+  for (const k of ["musteri_tipi", "site_durumu", "satis_tarihi", "odeme_gunu", "kurulum_ucreti", "aylik_ucret", "site_url", "notlar"]) f[k].value = m[k] ?? "";
+  if (!m.kurulum_ucreti) f.kurulum_ucreti.placeholder = t.kur || "";
+  if (!m.aylik_ucret) f.aylik_ucret.placeholder = t.ay || "";
+  f.querySelector(".mesaj").textContent = "";
+  const o = $("odForm"); o.reset(); o.tarih.value = bugun(); o.donem.value = donemBu(); o.tutar.value = m.aylik_ucret || ""; o.querySelector(".mesaj").textContent = "";
+  odemeCiz(); $("dl").showModal();
+}
+function odemeCiz() {
+  const l = odemeler.filter(o => o.musteri_id === secili.id);
+  $("dlOdemeler").innerHTML = l.length
+    ? `<table class="tablo"><thead><tr><th>Tarih</th><th>Dönem</th><th>Tutar</th><th>Yöntem</th><th></th></tr></thead><tbody>${l.map(o => `<tr><td>${tarih(o.tarih)}</td><td>${esc(o.donem)}</td><td>${tl(o.tutar)}</td><td>${esc(o.yontem)}</td><td><button class="baglanti" style="margin:0" data-sil="${o.id}">Sil</button></td></tr>`).join("")}</tbody></table>
+       <p class="alt" style="margin-top:8px">Toplam: ${tl(l.reduce((t, o) => t + o.tutar, 0))}</p>`
+    : `<p class="soluk">Henüz ödeme yok.</p>`;
+}
+$("dlKapat").onclick = () => $("dl").close();
+$("dlForm").onsubmit = async e => {
+  e.preventDefault(); const f = e.target, p = f.querySelector(".mesaj");
+  const n = k => (f[k].value === "" ? null : Number(f[k].value)), s = k => (f[k].value.trim() || null);
+  const v = { musteri_tipi: f.musteri_tipi.value, site_durumu: f.site_durumu.value, satis_tarihi: s("satis_tarihi"), odeme_gunu: n("odeme_gunu"), kurulum_ucreti: n("kurulum_ucreti"), aylik_ucret: n("aylik_ucret"), site_url: s("site_url"), notlar: s("notlar") };
+  if (v.musteri_tipi === "aktif" && !v.satis_tarihi) v.satis_tarihi = bugun();
+  const { data, error } = await sb.from("musteriler").update(v).eq("id", secili.id).select().single();
+  if (error) { p.textContent = error.message; p.className = "mesaj kotu"; return; }
+  Object.assign(secili, data); p.textContent = "Kaydedildi."; p.className = "mesaj iyi"; ciz();
+};
+$("odForm").onsubmit = async e => {
+  e.preventDefault(); const f = e.target, p = f.querySelector(".mesaj");
+  const { data, error } = await sb.from("odemeler").insert({ musteri_id: secili.id, tarih: f.tarih.value, tutar: +f.tutar.value, donem: f.donem.value.trim(), yontem: f.yontem.value }).select().single();
+  if (error) { p.textContent = error.message; p.className = "mesaj kotu"; return; }
+  odemeler.unshift(data); p.textContent = "Ödeme eklendi."; p.className = "mesaj iyi"; odemeCiz(); ciz();
+};
+$("dlOdemeler").onclick = async e => {
+  const id = e.target.dataset.sil; if (!id || !confirm("Bu ödeme kaydı silinsin mi?")) return;
+  const { error } = await sb.from("odemeler").delete().eq("id", id);
+  if (!error) { odemeler = odemeler.filter(o => String(o.id) !== id); odemeCiz(); ciz(); }
+};
+
+/* CSV */
+$("csv").onclick = () => {
+  const b = ["İşletme", "Ad soyad", "Şehir", "Telefon", "E-posta", "Tip", "Paket", "Site", "Site adresi", "Hesap açılış", "Paket onayı", "Satış", "Ödeme günü", "Kurulum", "Aylık", "Bu ay", "Notlar"];
+  const r = musteriler.map(m => [m.isletme, m.ad_soyad, m.sehir, m.telefon, m.email, TIP[m.musteri_tipi], paketYazi(m), SITE_DURUM[m.site_durumu], m.site_url, m.hesap_acilis?.slice(0, 10), m.paket_onay?.slice(0, 10), m.satis_tarihi, m.odeme_gunu, m.kurulum_ucreti, m.aylik_ucret, BUAY[buAy(m)] || "", m.notlar]);
+  const csv = "﻿" + [b, ...r].map(x => x.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `musteriler-${bugun()}.csv`; a.click();
+};
+
+async function basla() {
+  goster("yukleniyor");
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { goster("girisAlan"); return; }
+  $("cikis").hidden = false;
+  const { data: admin } = await sb.rpc("is_admin");
+  if (!admin) { goster("yetkisiz"); return; }
+  const [m, o] = await Promise.all([
+    sb.from("musteriler").select("*").order("hesap_acilis", { ascending: false }),
+    sb.from("odemeler").select("*").order("tarih", { ascending: false }),
+  ]);
+  musteriler = m.data || []; odemeler = o.data || [];
+  goster("panel"); ciz();
+}
+basla();
+</script>
+</body>
+</html>
