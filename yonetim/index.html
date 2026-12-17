@@ -35,9 +35,13 @@
 .r-yayinda{background:rgba(76,212,138,.14);color:var(--yesil)}.r-yapilmadi{background:rgba(255,90,78,.14);color:var(--kirmizi)}
 .r-odendi{background:rgba(76,212,138,.14);color:var(--yesil)}.r-bekliyor{background:rgba(255,128,0,.16);color:var(--papaya2)}.r-gecikti{background:rgba(255,90,78,.14);color:var(--kirmizi)}
 .alt{font-size:13px;color:var(--soluk)}
-dialog{border:0;border-radius:var(--aero);padding:0;width:min(720px,94vw);max-height:92vh;background:#121112;color:var(--metin);box-shadow:inset 0 0 0 1px var(--cizgi),0 40px 100px rgba(0,0,0,.8)}
+dialog{border:0;border-radius:var(--aero);padding:0;width:min(1440px,96vw);margin:auto;max-height:92vh;background:#121112;color:var(--metin);box-shadow:inset 0 0 0 1px var(--cizgi),0 40px 100px rgba(0,0,0,.8)}
 dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 .dl-ic{padding:26px;overflow:auto;max-height:92vh}
+.dl-izgara{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:18px;align-items:start;margin-top:16px}
+.dl-izgara>.kart{margin:0}
+.dl-izgara .bilgi{grid-template-columns:120px 1fr}
+@media (max-width:1050px){.dl-izgara{grid-template-columns:1fr}}
 .dl-bas{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .kapat{background:none;border:0;font-size:30px;cursor:pointer;line-height:1;color:var(--papaya)}
 .izgara{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -112,6 +116,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <dialog id="dl"><div class="dl-ic">
   <div class="dl-bas"><div><p class="etiket" id="dlTip"></p><h2 id="dlAd" style="font-size:26px;margin:4px 0"></h2><p class="soluk" id="dlAlt"></p></div><button class="kapat" id="dlKapat" aria-label="Kapat">×</button></div>
 
+  <div class="dl-izgara">
   <div class="kart"><h2>İletişim ve paket</h2><dl class="bilgi" id="dlBilgi"></dl></div>
 
   <form id="dlForm" class="kart form">
@@ -121,8 +126,8 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
       <label>Site durumu<select name="site_durumu"><option value="yapilmadi">Yapılmadı</option><option value="hazirlaniyor">Hazırlanıyor</option><option value="onay_bekliyor">Müşteri onayı bekliyor</option><option value="yayinda">Yayında</option></select></label>
       <label>Satış tarihi<input type="date" name="satis_tarihi"></label>
       <label>Aylık ödeme günü<input type="number" name="odeme_gunu" min="1" max="31" placeholder="1-31"></label>
-      <label>Kurulum ücreti ($)<input type="number" name="kurulum_ucreti" min="0" step="100"></label>
-      <label>Aylık ücret ($)<input type="number" name="aylik_ucret" min="0" step="50"></label>
+      <label>Kurulum ücreti ($)<input type="number" name="kurulum_ucreti" min="0" step="1"></label>
+      <label>Aylık ücret ($)<input type="number" name="aylik_ucret" min="0" step="1"></label>
       <label class="tam">Site adresi<input type="url" name="site_url" placeholder="https://"></label>
       <label class="tam">Notlar<textarea name="notlar" rows="3"></textarea></label>
     </div>
@@ -143,6 +148,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
       <p class="mesaj" role="status"></p>
     </form>
     <div id="dlOdemeler" style="margin-top:14px"></div>
+  </div>
   </div>
 </div></dialog>
 
