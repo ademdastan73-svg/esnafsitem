@@ -49,7 +49,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
 <body>
 <header class="ust"><div class="kap">
   <a class="logo" href="../"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M31 3.5H15.5C11 3.5 9 5.6 9 8.2S11 12 15 12h5.5c4 0 6 1.6 6 4.1S24.3 20.5 19.5 20.5H3" fill="none" stroke="#FF8000" stroke-width="4.6" transform="skewX(-14) translate(5 0)"/><path d="M33 3.5h-3" stroke="#FFB060" stroke-width="4.6" transform="skewX(-14) translate(5 0)"/></svg>Esnaf <b>Sitem</b> · Yönetim</a>
-  <button class="btn btn-hat kucuk" id="cikis" hidden>Çıkış</button>
+  <button class="btn btn-hat kucuk cikis-btn" id="cikis" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Güvenli çıkış</button>
 </div></header>
 
 <main class="kap">
@@ -162,7 +162,13 @@ $("girisForm").onsubmit = async e => {
   if (error) { const p = f.querySelector(".mesaj"); p.textContent = error.message === "Invalid login credentials" ? "E-posta ya da şifre yanlış." : error.message; p.className = "mesaj kotu"; return; }
   basla();
 };
-$("cikis").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+$("cikis").onclick = async () => {
+  const b = $("cikis"); b.disabled = true; b.lastChild.textContent = "Çıkış yapılıyor…";
+  try { await sb.auth.signOut({ scope: "global" }); } catch (e) {}
+  Object.keys(localStorage).filter(k => k.startsWith("sb-")).forEach(k => localStorage.removeItem(k));
+  sessionStorage.clear();
+  location.replace("../?cikis=1");
+};
 
 /* bu ayın ödeme durumu */
 function buAy(m) {

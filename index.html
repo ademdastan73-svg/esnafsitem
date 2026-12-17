@@ -741,5 +741,7 @@ kutular.forEach(k => k.addEventListener("change", hesapla));
 butceGir.addEventListener("input", hesapla);
 hesapla();
 </script>
+<div id="cikisNot" hidden style="position:fixed;left:50%;top:92px;transform:translateX(-50%);z-index:95;padding:14px 22px;border-radius:16px 4px 16px 4px;background:#151415;box-shadow:inset 0 0 0 1px var(--papaya),0 20px 50px -15px #000;font:600 13px Saira;font-stretch:115%;letter-spacing:.12em;text-transform:uppercase;color:var(--metin)">Güvenli çıkış yapıldı</div>
+<script>if (new URLSearchParams(location.search).has("cikis")) { cikisNot.hidden = false; history.replaceState(null, "", location.pathname); setTimeout(() => cikisNot.hidden = true, 3500); }</script>
 </body>
 </html>

@@ -45,3 +45,6 @@ a{color:var(--papaya)}
 .bilgi{display:grid;grid-template-columns:150px 1fr;gap:10px 16px}
 .bilgi dt{color:var(--soluk);font-family:Saira;font-stretch:115%;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding-top:2px}
 @media (max-width:640px){.iki,.durumlar{grid-template-columns:1fr}.bilgi{grid-template-columns:1fr}.bilgi dd{margin-bottom:6px}}
+
+.cikis-btn{display:inline-flex;align-items:center;gap:8px}
+.cikis-btn svg{width:15px;height:15px}
