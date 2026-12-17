@@ -192,6 +192,8 @@ async function yukle(sessiz) {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) { goster("girisAlan"); $("cikis").hidden = true; return; }
   $("cikis").hidden = false;
+  const { data: yonetici } = await sb.rpc("is_admin");
+  if (yonetici) { location.replace("../yonetim/"); return; }
   try { kayit = await kayitGetir(session.user); }
   catch (e) { goster("girisAlan"); mesaj($("girisForm"), hata(e)); return; }
   const k = kayit;
